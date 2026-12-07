@@ -1,0 +1,338 @@
+.nurae-journal-index {
+  padding: clamp(36px, 6vw, 76px) 20px;
+  background: #FFFCF7;
+  color: var(--n-ink, #26180F);
+}
+
+.nurae-journal-index__header {
+  max-width: 720px;
+  margin: 0 auto clamp(28px, 4vw, 48px);
+  text-align: center;
+}
+
+.nurae-journal-index__header h1 {
+  margin: 12px 0;
+  color: var(--n-ink, #26180F);
+  font: 400 clamp(36px, 5vw, 60px)/1.1 var(--n-f-display, Georgia, serif);
+}
+
+.nurae-journal-index__header > p:last-child {
+  color: var(--n-muted, #5D4A3F);
+  font: 400 15px/1.6 var(--n-f-body, Arial, sans-serif);
+}
+
+.nurae-journal-index__grid {
+  display: grid;
+  width: min(1200px, 100%);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 30px);
+  margin: 0 auto;
+}
+
+.nurae-journal-index__card {
+  overflow: hidden;
+  border: 1px solid var(--n-line, #CEB79A);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(43, 30, 22, .06);
+}
+
+.nurae-journal-index__image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.36;
+  background: var(--n-stone, #E8D8C5);
+}
+
+.nurae-journal-index__image img,
+.nurae-journal-index__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms ease;
+}
+
+.nurae-journal-index__image:hover img {
+  transform: scale(1.035);
+}
+
+.nurae-journal-index__card-copy {
+  padding: 20px;
+}
+
+.nurae-journal-index__card-copy h2 {
+  margin: 9px 0;
+  color: var(--n-ink, #26180F);
+  font: 400 clamp(20px, 2vw, 26px)/1.2 var(--n-f-display, Georgia, serif);
+}
+
+.nurae-journal-index__card-copy h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nurae-journal-index__card-copy h2 a:hover {
+  color: var(--n-gold, #9B4A1A);
+}
+
+.nurae-journal-index__card-copy > p:not(.n-eyebrow) {
+  color: var(--n-muted, #5D4A3F);
+  font: 400 13px/1.6 var(--n-f-body, Arial, sans-serif);
+}
+
+.nurae-journal-index__read {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--n-gold, #9B4A1A);
+  font: 600 11px/1.2 var(--n-f-body, Arial, sans-serif);
+  letter-spacing: .11em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nurae-journal-index__read:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.nurae-journal-story {
+  background: #FFFCF7;
+  color: var(--n-ink, #26180F);
+}
+
+.nurae-journal-story__hero {
+  width: 100%;
+  max-height: 640px;
+  overflow: hidden;
+  background: var(--n-stone, #E8D8C5);
+}
+
+.nurae-journal-story__hero img {
+  display: block;
+  width: 100%;
+  max-height: 640px;
+  aspect-ratio: 2.1 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+.nurae-journal-story__article {
+  width: min(760px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(30px, 5vw, 58px) 0 64px;
+}
+
+.nurae-journal-story__header {
+  margin-bottom: 30px;
+}
+
+.nurae-journal-story__header h1 {
+  margin: 11px 0 14px;
+  color: var(--n-ink, #26180F);
+  font: 400 clamp(32px, 4.6vw, 52px)/1.12 var(--n-f-display, Georgia, serif);
+  letter-spacing: -.015em;
+}
+
+.nurae-journal-story__excerpt {
+  max-width: 66ch;
+  color: var(--n-muted, #5D4A3F);
+  font: 400 17px/1.6 var(--n-f-body, Arial, sans-serif);
+}
+
+.nurae-journal-story__meta {
+  margin-top: 17px;
+  color: #8A7868;
+  font: 500 10px/1.4 var(--n-f-body, Arial, sans-serif);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.nurae-journal-story__body {
+  color: #49382D;
+  font: 400 15px/1.8 var(--n-f-body, Arial, sans-serif);
+}
+
+.nurae-journal-story__body h2 {
+  margin: 32px 0 12px;
+  color: var(--n-ink, #26180F);
+  font: 600 23px/1.28 var(--n-f-body, Arial, sans-serif);
+}
+
+.nurae-journal-story__body h3 {
+  margin: 24px 0 8px;
+  color: var(--n-ink, #26180F);
+  font: 600 18px/1.35 var(--n-f-body, Arial, sans-serif);
+}
+
+.nurae-journal-story__body p + p {
+  margin-top: 14px;
+}
+
+.nurae-journal-story__body ul,
+.nurae-journal-story__body ol {
+  margin: 12px 0 18px;
+  padding-left: 22px;
+}
+
+.nurae-journal-story__body li + li {
+  margin-top: 7px;
+}
+
+.nurae-journal-story__image {
+  margin: 28px 0;
+}
+
+.nurae-journal-story__image img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.nurae-journal-story__image figcaption {
+  margin-top: 8px;
+  color: #8A7868;
+  font: 400 11px/1.5 var(--n-f-body, Arial, sans-serif);
+  text-align: center;
+}
+
+.nurae-journal-story__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 38px;
+  color: var(--n-gold, #9B4A1A);
+  font: 600 11px/1.3 var(--n-f-body, Arial, sans-serif);
+  letter-spacing: .1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nurae-journal-story__back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.article-template {
+  background: #FFFCF7;
+  color: var(--n-ink, #26180F);
+}
+
+.article-template__hero-container {
+  max-width: none;
+  margin: 0;
+}
+
+.article-template__hero-container .media {
+  max-height: 640px;
+}
+
+.article-template__hero-container img {
+  object-fit: cover;
+}
+
+.article-template > .page-width--narrow,
+.article-template__content,
+.article-template__social-sharing {
+  width: min(760px, calc(100% - 40px));
+  max-width: 760px;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.article-template__title {
+  margin: 14px 0;
+  color: var(--n-ink, #26180F);
+  font: 400 clamp(32px, 4.6vw, 52px)/1.12 var(--n-f-display, Georgia, serif);
+}
+
+.article-template__content {
+  color: #49382D;
+  font: 400 15px/1.8 var(--n-f-body, Arial, sans-serif);
+}
+
+.article-template__content h2,
+.article-template__content h3 {
+  color: var(--n-ink, #26180F);
+}
+
+.article-template__content img {
+  height: auto;
+  margin: 26px auto;
+  border-radius: 6px;
+}
+
+.article-template__back {
+  padding-bottom: 50px;
+}
+
+@media (max-width: 749px) {
+  .nurae-journal-index {
+    padding: 34px 14px 44px;
+  }
+
+  .nurae-journal-index__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .nurae-journal-index__card {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  }
+
+  .nurae-journal-index__image {
+    height: 100%;
+    min-height: 190px;
+    aspect-ratio: auto;
+  }
+
+  .nurae-journal-index__card-copy {
+    padding: 15px;
+  }
+
+  .nurae-journal-story__hero img {
+    aspect-ratio: 1.65 / 1;
+  }
+
+  .nurae-journal-story__article {
+    width: calc(100% - 36px);
+    padding-top: 28px;
+  }
+
+  .nurae-journal-story__excerpt {
+    font-size: 15px;
+  }
+
+  .nurae-journal-story__body {
+    font-size: 14px;
+  }
+
+  .article-template > .page-width--narrow,
+  .article-template__content,
+  .article-template__social-sharing {
+    width: calc(100% - 36px);
+  }
+}
+
+@media (max-width: 420px) {
+  .nurae-journal-index__card {
+    grid-template-columns: 1fr;
+  }
+
+  .nurae-journal-index__image {
+    min-height: 0;
+    aspect-ratio: 1.36;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nurae-journal-index__image img,
+  .nurae-journal-index__read {
+    transition: none;
+  }
+}

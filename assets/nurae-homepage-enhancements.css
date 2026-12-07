@@ -1,0 +1,62 @@
+@media (prefers-reduced-motion: no-preference) {
+  html.nurae-home-effects-ready .nurae-home-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 650ms cubic-bezier(.2, .7, .2, 1) var(--n-home-delay, 0ms),
+      transform 650ms cubic-bezier(.2, .7, .2, 1) var(--n-home-delay, 0ms);
+  }
+
+  html.nurae-home-effects-ready .nurae-home-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.nurae-home-effects-ready .nurae-home-item-reveal {
+    transition-delay: var(--n-home-delay, 0ms);
+  }
+
+  .nurae-home-effects-enabled .nurae-value-sets__card,
+  .nurae-home-effects-enabled .n-blog-posts__card,
+  .nurae-home-effects-enabled .n-routine-builder__product {
+    transition:
+      transform 280ms ease,
+      box-shadow 280ms ease;
+  }
+
+  .nurae-home-effects-enabled .nurae-value-sets__card:hover,
+  .nurae-home-effects-enabled .n-blog-posts__card:hover,
+  .nurae-home-effects-enabled .n-routine-builder__product:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(43, 30, 22, .12);
+  }
+
+  .nurae-home-effects-enabled .nurae-value-sets__image img,
+  .nurae-home-effects-enabled .n-community-video__media video,
+  .nurae-home-effects-enabled .n-community-video__media img {
+    transition: transform 450ms cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .nurae-home-effects-enabled .nurae-value-sets__card:hover .nurae-value-sets__image img,
+  .nurae-home-effects-enabled .n-community-video__card:hover .n-community-video__media video,
+  .nurae-home-effects-enabled .n-community-video__card:hover .n-community-video__media img {
+    transform: scale(1.035);
+  }
+
+  .nurae-home-effects-enabled .n-hero__button,
+  .nurae-home-effects-enabled .n-routine-builder__shop,
+  .nurae-home-effects-enabled .n-blog-posts__view-all {
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .nurae-home-effects-enabled .n-hero__button:hover,
+  .nurae-home-effects-enabled .n-routine-builder__shop:hover,
+  .nurae-home-effects-enabled .n-blog-posts__view-all:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(43, 30, 22, .16);
+  }
+}
+

@@ -1,0 +1,275 @@
+{%- comment -%}
+  NURAE product layout, shared by sections/nurae-main-product (product pages)
+  and sections/nurae-featured-product (homepage).
+  Params: p (product or blank), is_main (boolean)
+{%- endcomment -%}
+{%- liquid
+  assign has_product = false
+  if p != blank and p.id
+    assign has_product = true
+    assign v = p.selected_or_first_available_variant
+    assign images = p.media | where: 'media_type', 'image'
+    assign save_pct = 0
+    if v.compare_at_price > v.price
+      assign save_pct = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
+    endif
+  endif
+  assign form_id = 'NuraeForm-' | append: section.id
+  assign title_tag = 'h2'
+  if is_main
+    assign title_tag = 'h1'
+  endif
+  assign save_label = 'Save'
+-%}
+
+<section
+  class="nurae n-block"
+  id="{{ section.settings.anchor | default: 'shop' }}"
+  style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+  data-n-product-section
+  data-history="{% if is_main and section.settings.history %}true{% else %}false{% endif %}"
+  data-unavailable="This combination is unavailable"
+>
+  <div class="n-wrap n-pdp">
+    {%- comment -%} ---------- gallery ---------- {%- endcomment -%}
+    <div class="n-gallery">
+      <div class="n-stage" tabindex="0" aria-label="Product photos, use arrow keys to browse">
+        {%- if has_product -%}
+          {%- if save_pct > 0 -%}<span class="n-save" data-n-save data-label="{{ save_label }}">{{ save_label }} {{ save_pct }}%</span>{%- else -%}<span class="n-save" data-n-save data-label="{{ save_label }}" hidden></span>{%- endif -%}
+          {%- assign first_img = v.featured_media | default: images.first -%}
+          {%- if first_img != blank -%}
+            {{ first_img | image_url: width: 1400 | image_tag: data-n-stage-img: '', widths: '500, 700, 900, 1100, 1400', sizes: '(max-width: 900px) 100vw, 640px', loading: 'eager', alt: first_img.alt }}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'n-placeholder' }}
+          {%- endif -%}
+        {%- else -%}
+          <span class="n-save">{{ save_label }} 29%</span>
+          <img data-n-stage-img src="{{ 'nurae-product-1.webp' | asset_url }}" alt="E-Clarité serum bottle on a travertine plinth" width="800" height="1200" loading="eager">
+        {%- endif -%}
+        {%- liquid
+          assign img_total = 4
+          if has_product
+            assign img_total = images.size
+          endif
+        -%}
+        {%- if img_total > 1 -%}
+          <button class="n-gal-nav n-prev" type="button" data-n-prev aria-label="Previous photo">‹</button>
+          <button class="n-gal-nav n-next" type="button" data-n-next aria-label="Next photo">›</button>
+          <span class="n-gal-count" data-n-count>1 / {{ img_total }}</span>
+        {%- endif -%}
+      </div>
+      <div class="n-thumbs"{% if img_total < 2 %} hidden{% endif %}>
+        {%- if has_product -%}
+          {%- for img in images -%}
+            {%- assign active = false -%}
+            {%- if first_img and img.id == first_img.id -%}{%- assign active = true -%}{%- endif -%}
+            <button type="button" data-n-thumb aria-label="Show image {{ forloop.index }}" aria-current="{{ active }}"
+              data-src="{{ img | image_url: width: 1100 }}"
+              data-srcset="{{ img | image_url: width: 700 }} 700w, {{ img | image_url: width: 1100 }} 1100w, {{ img | image_url: width: 1400 }} 1400w"
+              data-alt="{{ img.alt | escape }}">
+              {{ img | image_url: width: 180 | image_tag: alt: '', loading: 'lazy' }}
+            </button>
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign demo_alts = 'E-Clarité bottle on a travertine plinth|E-Clarité bottle and box on a travertine plinth|E-Clarité box resting on grass beside a woven bag strap|A hand lifting the E-Clarité box out of a tan suede bag' | split: '|' -%}
+          {%- for i in (1..4) -%}
+            {%- assign f = 'nurae-product-' | append: i | append: '.webp' -%}
+            <button type="button" data-n-thumb aria-label="Show image {{ i }}" aria-current="{% if i == 1 %}true{% else %}false{% endif %}" data-src="{{ f | asset_url }}" data-alt="{{ demo_alts[forloop.index0] }}">
+              <img src="{{ f | asset_url }}" alt="" loading="lazy" width="180" height="240">
+            </button>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} ---------- info ---------- {%- endcomment -%}
+    <div class="n-info">
+      {%- if has_product -%}
+        {%- form 'product', p, id: form_id, data-n-form: '', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ v.id }}">
+        {%- endform -%}
+      {%- endif -%}
+
+      {%- assign in_accs = false -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'accordion' and in_accs == false -%}
+          {%- assign in_accs = true -%}<div class="n-accs">
+        {%- elsif block.type != 'accordion' and in_accs -%}
+          {%- assign in_accs = false -%}</div>
+        {%- endif -%}
+
+        {%- case block.type -%}
+          {%- when 'eyebrow' -%}
+            <div class="n-eyebrow" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+          {%- when 'title' -%}
+            <{{ title_tag }} {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}{{ block.settings.title }}{%- elsif has_product -%}{{ p.title }}{%- else -%}E-Clarité{%- endif -%}
+            </{{ title_tag }}>
+
+          {%- when 'subtitle' -%}
+            {%- if block.settings.text != blank -%}<p class="n-sub" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>{%- endif -%}
+
+          {%- when 'price' -%}
+            <div class="n-price-row" {{ block.shopify_attributes }}>
+              {%- if has_product -%}
+                <span class="n-price" data-n-price>{{ v.price | money }}</span>
+                <s data-n-compare{% if v.compare_at_price <= v.price %} hidden{% endif %}>{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money }}{% endif %}</s>
+                <span class="nurae-sale-label" data-n-sale{% if save_pct == 0 %} hidden{% endif %}>{% if save_pct > 0 %}{{ save_pct }}% OFF{% endif %}</span>
+                {%- if block.settings.show_badge -%}
+                  <span class="n-save" data-n-save data-label="{{ save_label }}"{% if save_pct == 0 %} hidden{% endif %}>{{ save_label }} {{ save_pct }}%</span>
+                {%- endif -%}
+              {%- else -%}
+                <span class="n-price">Rs. 1,999</span><s>Rs. 2,800</s>{%- if block.settings.show_badge -%}<span class="n-save">{{ save_label }} 29%</span>{%- endif -%}
+              {%- endif -%}
+              {%- if block.settings.note != blank -%}<small>{{ block.settings.note }}</small>{%- endif -%}
+            </div>
+
+          {%- when 'description' -%}
+            <div class="n-desc n-rte" {{ block.shopify_attributes }}>
+              {%- if block.settings.use_product_description and has_product and p.description != blank -%}
+                {{ p.description }}
+              {%- else -%}
+                {{ block.settings.text }}
+              {%- endif -%}
+            </div>
+
+          {%- when 'variant_picker' -%}
+            <div {{ block.shopify_attributes }}>
+              {%- if has_product and p.has_only_default_variant == false -%}
+                {%- for option in p.options_with_values -%}
+                  {%- assign opt_index = forloop.index0 -%}
+                  <div class="n-opt-label">{{ option.name }}</div>
+                  <div class="n-chips" role="radiogroup" aria-label="{{ option.name }}">
+                    {%- for value in option.values -%}
+                      <label class="n-chip">
+                        <input type="radio" name="n-opt-{{ section.id }}-{{ opt_index }}" value="{{ value | escape }}" data-n-option data-pos="{{ opt_index }}"{% if option.selected_value == value %} checked{% endif %}>
+                        <span>{{ value }}</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                {%- endfor -%}
+              {%- elsif block.settings.static_value != blank -%}
+                <div class="n-opt-label">{{ block.settings.static_label }}</div>
+                <span class="n-chip n-static"><span>{{ block.settings.static_value }}</span></span>
+              {%- endif -%}
+            </div>
+
+          {%- when 'buy_buttons' -%}
+            <div class="n-buy" {{ block.shopify_attributes }}>
+              {%- if block.settings.show_quantity -%}
+                <div class="n-qty" aria-label="Quantity">
+                  <button type="button" data-n-minus aria-label="Decrease quantity">−</button>
+                  <output data-n-qty>1</output>
+                  <button type="button" data-n-plus aria-label="Increase quantity">+</button>
+                </div>
+              {%- endif -%}
+              {%- if has_product -%}
+                <button class="n-btn" type="submit" form="{{ form_id }}" data-n-add-main data-label="{{ block.settings.add_label }}" data-soldout="{{ block.settings.soldout_label }}"{% unless v.available %} disabled{% endunless %}{% unless block.settings.show_quantity %} style="grid-column:1/-1"{% endunless %}>
+                  {%- if v.available -%}{{ block.settings.add_label }}{%- else -%}{{ block.settings.soldout_label }}{%- endif -%}
+                </button>
+                {%- if block.settings.show_buy_now -%}
+                  <button class="n-btn n-ghost n-now" type="button" data-n-buy-now{% unless v.available %} disabled{% endunless %}>{{ block.settings.buy_now_label }}</button>
+                {%- endif -%}
+              {%- else -%}
+                <a class="n-btn" href="{{ routes.all_products_collection_url }}" data-n-add-main{% unless block.settings.show_quantity %} style="grid-column:1/-1"{% endunless %}>{{ block.settings.add_label }}</a>
+                {%- if block.settings.show_buy_now -%}<a class="n-btn n-ghost n-now" href="{{ routes.all_products_collection_url }}">{{ block.settings.buy_now_label }}</a>{%- endif -%}
+                {%- if request.design_mode -%}<p class="n-form-error">Choose a product in this section's settings to make these buttons work.</p>{%- endif -%}
+              {%- endif -%}
+            </div>
+
+          {%- when 'promise' -%}
+            <div class="n-promise" {{ block.shopify_attributes }}>
+              <span class="n-big">{{ block.settings.symbol }}</span>
+              <b>{{ block.settings.title }}</b>
+              <span>{{ block.settings.text }}</span>
+            </div>
+
+          {%- when 'ship_list' -%}
+            {%- assign items = block.settings.items | split: ',' -%}
+            <div class="n-ship-list" {{ block.shopify_attributes }}>
+              {%- for it in items -%}<span>{{ it | strip }}</span>{%- endfor -%}
+            </div>
+
+          {%- when 'accordion' -%}
+            <details class="n-acc"{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title }}</summary>
+              <div class="n-body">
+                {%- if block.settings.rows != blank -%}
+                  {%- assign rows = block.settings.rows | newline_to_br | split: '<br />' -%}
+                  <table>
+                    {%- for row in rows -%}
+                      {%- assign cells = row | strip | split: '|' -%}
+                      {%- if cells.size > 0 and cells[0] != blank -%}
+                        <tr><td>{{ cells[0] | strip }}</td><td>{{ cells[1] | strip }}</td></tr>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </table>
+                {%- endif -%}
+                {%- if block.settings.content != blank -%}
+                  <div class="n-rte{% if block.settings.small_text %} n-inci{% endif %}">{{ block.settings.content }}</div>
+                {%- endif -%}
+                {%- if block.settings.page != blank -%}
+                  <div class="n-rte">{{ block.settings.page.content }}</div>
+                {%- endif -%}
+              </div>
+            </details>
+
+          {%- when 'custom_liquid' -%}
+            <div {{ block.shopify_attributes }}>{{ block.settings.liquid }}</div>
+
+        {%- endcase -%}
+        {%- if forloop.last and in_accs -%}</div>{%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- if has_product -%}
+    <script type="application/json" data-n-product-json>
+      {
+        "url": {{ p.url | json }},
+        "selected": {{ v.id }},
+        "variants": [
+          {%- for variant in p.variants -%}
+            {%- liquid
+              assign vsave = 0
+              if variant.compare_at_price > variant.price
+                assign vsave = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round
+              endif
+              assign midx = -1
+              if variant.featured_media
+                for img in images
+                  if img.id == variant.featured_media.id
+                    assign midx = forloop.index0
+                    break
+                  endif
+                endfor
+              endif
+            -%}
+            {
+              "id": {{ variant.id }},
+              "available": {{ variant.available | json }},
+              "options": {{ variant.options | json }},
+              "price": {{ variant.price | money | strip_html | json }},
+              "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | strip_html | json }}{% else %}null{% endif %},
+              "save": {{ vsave }},
+              "media_index": {{ midx }}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+
+    {%- if section.settings.sticky_bar -%}
+      <div class="nurae n-buybar" data-n-buybar data-section="{{ section.id }}" aria-label="Quick buy">
+        {%- assign bar_img = p.featured_media -%}
+        {%- if bar_img != blank -%}{{ bar_img | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
+        <div class="n-t">
+          <b>{{ section.settings.sticky_title | default: p.title }}</b>
+          <small><span data-n-price>{{ v.price | money }}</span> <s class="n-was" data-n-compare{% if v.compare_at_price <= v.price %} hidden{% endif %}>{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money }}{% endif %}</s> <span class="nurae-sale-label" data-n-sale{% if save_pct == 0 %} hidden{% endif %}>{% if save_pct > 0 %}{{ save_pct }}% OFF{% endif %}</span></small>
+        </div>
+        <button class="n-btn" type="button" data-n-bar-add{% unless v.available %} disabled{% endunless %}>{{ section.settings.sticky_button }}</button>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</section>

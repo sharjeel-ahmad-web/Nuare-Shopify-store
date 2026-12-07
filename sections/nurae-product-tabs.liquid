@@ -1,0 +1,83 @@
+<section class="nurae nurae-product-tabs" id="details" data-nurae-product-tabs>
+  <div class="nurae-product-tabs__inner">
+    <div class="nurae-product-tabs__list" role="tablist" aria-label="Product information">
+      {% for block in section.blocks %}
+        <button
+          id="NuraeProductTab-{{ section.id }}-{{ forloop.index }}"
+          class="nurae-product-tabs__tab{% if forloop.first %} is-active{% endif %}"
+          type="button"
+          role="tab"
+          aria-controls="NuraeProductPanel-{{ section.id }}-{{ forloop.index }}"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+          data-product-tab
+          {{ block.shopify_attributes }}
+        >
+          {{ block.settings.label | escape }}
+        </button>
+      {% endfor %}
+    </div>
+
+    {% for block in section.blocks %}
+      <div
+        id="NuraeProductPanel-{{ section.id }}-{{ forloop.index }}"
+        class="nurae-product-tabs__panel{% if forloop.first %} is-active{% endif %}"
+        role="tabpanel"
+        aria-labelledby="NuraeProductTab-{{ section.id }}-{{ forloop.index }}"
+        data-product-panel
+        {% unless forloop.first %}hidden{% endunless %}
+      >
+        <div class="nurae-product-tabs__content rte">
+          {% if block.settings.heading != blank %}
+            <h2>{{ block.settings.heading | escape }}</h2>
+          {% endif %}
+          {{ block.settings.content }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NURAE product information",
+  "tag": "section",
+  "class": "section-nurae-product-tabs",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Information tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Tab label",
+          "default": "What's inside"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Panel heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Panel content",
+          "default": "<p>Add product information for this tab.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NURAE product information",
+      "blocks": [
+        { "type": "tab" },
+        { "type": "tab" },
+        { "type": "tab" }
+      ]
+    }
+  ]
+}
+{% endschema %}

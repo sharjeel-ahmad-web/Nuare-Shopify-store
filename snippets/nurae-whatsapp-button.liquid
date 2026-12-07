@@ -1,0 +1,26 @@
+{%- assign whatsapp_message = 'Assalam-o-Alaikum, NURAE team. I’m interested in E-Clarité. Please share the current price, offer and delivery details.' | url_encode -%}
+{%- assign instagram_link = settings.social_instagram_link | default: 'https://www.instagram.com/nuraebynimra/' -%}
+<div class="nurae-social-float" role="group" aria-label="Connect with NURAE">
+  <a
+    class="nurae-whatsapp-float"
+    href="https://wa.me/923166446647?text={{ whatsapp_message }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with NURAE on WhatsApp"
+  >
+    <span class="nurae-whatsapp-float__label" aria-hidden="true">Chat with NURAE</span>
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M16.02 3.2a12.55 12.55 0 0 0-10.7 19.1L3.7 28.8l6.65-1.74A12.6 12.6 0 1 0 16.02 3.2Zm0 22.95a10.34 10.34 0 0 1-5.27-1.44l-.38-.23-3.94 1.03 1.05-3.84-.25-.4a10.35 10.35 0 1 1 8.79 4.88Zm5.68-7.75c-.31-.16-1.84-.91-2.12-1.01-.29-.11-.5-.16-.71.16-.21.31-.82 1.01-1.01 1.22-.19.21-.37.23-.68.08-.32-.16-1.33-.49-2.53-1.56-.93-.83-1.56-1.85-1.74-2.16-.18-.32-.02-.49.14-.65.14-.14.32-.37.47-.55.16-.18.21-.31.32-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.7-.98-2.33-.26-.61-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.39-.29.32-1.1 1.08-1.1 2.62s1.13 3.04 1.29 3.25c.15.21 2.22 3.39 5.38 4.75.75.32 1.33.51 1.78.65.75.24 1.43.2 1.97.12.6-.09 1.84-.75 2.1-1.48.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.36Z"/>
+    </svg>
+  </a>
+  <a
+    class="nurae-instagram-float"
+    href="{{ instagram_link | escape }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Follow NURAE on Instagram"
+  >
+    <span class="nurae-instagram-float__label" aria-hidden="true">Follow on Instagram</span>
+    {{- 'icon-instagram.svg' | inline_asset_content -}}
+  </a>
+</div>

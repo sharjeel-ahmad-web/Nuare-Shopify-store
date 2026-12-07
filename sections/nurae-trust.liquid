@@ -1,0 +1,46 @@
+<div class="nurae n-trust">
+  <div class="n-wrap">
+    {%- for block in section.blocks -%}
+      <div class="n-ti" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 80 | image_tag: alt: '', loading: 'lazy' }}
+        {%- else -%}
+          {%- render 'nurae-icon', icon: block.settings.icon -%}
+        {%- endif -%}
+        <p><b>{{ block.settings.title }}</b>{%- if block.settings.text != blank -%}<small>{{ block.settings.text }}</small>{%- endif -%}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "NURAE trust bar",
+  "tag": "div",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "truck", "options": [
+          { "value": "truck", "label": "Truck" }, { "value": "clock", "label": "Clock" }, { "value": "shield", "label": "Shield" },
+          { "value": "flask", "label": "Flask" }, { "value": "drop", "label": "Drop" }, { "value": "leaf", "label": "Leaf" },
+          { "value": "return", "label": "Return" }, { "value": "lock", "label": "Lock" }, { "value": "cash", "label": "Cash" }, { "value": "star", "label": "Star" }
+        ] },
+        { "type": "image_picker", "id": "image", "label": "Custom icon (optional)" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Free shipping" },
+        { "type": "text", "id": "text", "label": "Text", "default": "On every order" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "NURAE trust bar",
+    "blocks": [
+      { "type": "item", "settings": { "icon": "truck", "title": "Free shipping", "text": "On every order" } },
+      { "type": "item", "settings": { "icon": "clock", "title": "3–5 day delivery", "text": "Fast dispatch" } },
+      { "type": "item", "settings": { "icon": "shield", "title": "Fragrance free", "text": "Non-comedogenic" } },
+      { "type": "item", "settings": { "icon": "flask", "title": "7 stated actives", "text": "Every % on the label" } }
+    ]
+  }]
+}
+{% endschema %}

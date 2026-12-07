@@ -1,0 +1,60 @@
+<section class="nurae nurae-product-reviews" id="judgeme_product_reviews">
+  <div class="nurae-product-reviews__inner">
+    <header class="nurae-product-reviews__header">
+      <p class="n-eyebrow">Real experiences, shared</p>
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {% assign review_rating = product.metafields.reviews.rating.value %}
+      {% assign review_count = product.metafields.reviews.rating_count.value %}
+      {% if review_rating != blank and review_count > 0 %}
+        <p class="nurae-product-reviews__summary">
+          <span class="nurae-product-reviews__stars" aria-label="{{ review_rating.rating | round: 1 }} out of 5 stars">★★★★★</span>
+          <span>{{ review_rating.rating | round: 1 }} out of 5 · {{ review_count }} reviews</span>
+        </p>
+      {% endif %}
+    </header>
+
+    <div class="nurae-product-reviews__widget">
+      <div
+        class="jdgm-widget jdgm-review-widget"
+        data-product-title="{{ product.title | escape }}"
+        data-id="{{ product.id }}"
+        data-product="{{ product | json | escape }}"
+        data-url="{{ shop.url }}{{ product.url }}"
+        data-shop-domain="{{ shop.permanent_domain }}"
+      >
+        {{ product.metafields.judgeme.widget }}
+      </div>
+      {% for block in section.blocks %}
+        {% if block.type == '@app' %}
+          {% render block %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NURAE product reviews",
+  "tag": "section",
+  "class": "section-nurae-product-reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Customer reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NURAE product reviews"
+    }
+  ]
+}
+{% endschema %}

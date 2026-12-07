@@ -1,0 +1,341 @@
+<section id="NuraeValueSets-{{ section.id }}" class="nurae-value-sets">
+  <div class="nurae-value-sets__bar">
+    <h2>{{ section.settings.heading | escape }}</h2>
+  </div>
+  {% if section.settings.subheading != blank %}
+    <p class="nurae-value-sets__intro">{{ section.settings.subheading | escape }}</p>
+  {% endif %}
+
+  <div class="nurae-value-sets__grid">
+    {% for block in section.blocks %}
+      {% assign collection = block.settings.collection %}
+      {% assign card_image = block.settings.image | default: collection.featured_image %}
+      {% if card_image == blank and collection.products.first != blank %}
+        {% assign card_image = collection.products.first.featured_image %}
+      {% endif %}
+      {% assign card_title = block.settings.title | default: collection.title %}
+      {% assign card_url = block.settings.link | default: collection.url %}
+      {% assign is_demo = false %}
+      {% assign demo_image = blank %}
+      {% if block.settings.image == blank and collection == blank %}
+        {% assign is_demo = true %}
+        {% case forloop.index %}
+          {% when 1 %}
+            {% assign demo_image = 'nurae-value-set-demo-hydration.svg' %}
+          {% when 2 %}
+            {% assign demo_image = 'nurae-value-set-demo-day-night.svg' %}
+          {% when 3 %}
+            {% assign demo_image = 'nurae-value-set-demo-cleanse.svg' %}
+        {% endcase %}
+      {% endif %}
+
+      <article class="nurae-value-sets__card{% if is_demo %} nurae-value-sets__card--demo{% endif %}" {{ block.shopify_attributes }}>
+        {% if card_url != blank %}
+          <a class="nurae-value-sets__image-link" href="{{ card_url }}">
+        {% else %}
+          <div class="nurae-value-sets__image-link">
+        {% endif %}
+          <div class="nurae-value-sets__image">
+            {% if card_image != blank %}
+              {{ card_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '320,480,640,900', sizes: '(max-width: 749px) 86vw, 33vw', alt: card_title | default: 'NURAE value set' }}
+            {% elsif is_demo and demo_image != blank %}
+              <img src="{{ demo_image | asset_url }}" alt="{{ card_title | escape }} demo bundle image" loading="lazy" width="600" height="600">
+            {% else %}
+              <div class="nurae-value-sets__placeholder">
+                <span>NURAE</span>
+                <small>ADD A SET IMAGE</small>
+              </div>
+            {% endif %}
+            {% if is_demo %}
+              <span class="nurae-value-sets__demo-badge">DEMO SET · NOT FOR SALE</span>
+            {% endif %}
+          </div>
+        {% if card_url != blank %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+
+        <div class="nurae-value-sets__copy">
+          {% if card_title != blank %}
+            <h3>
+              {% if card_url != blank %}
+                <a href="{{ card_url }}">{{ card_title | escape }}</a>
+              {% else %}
+                {{ card_title | escape }}
+              {% endif %}
+            </h3>
+          {% else %}
+            <h3>Choose a value set</h3>
+          {% endif %}
+
+          {% if block.settings.description != blank %}
+            <div class="nurae-value-sets__description">{{ block.settings.description }}</div>
+          {% elsif collection.description != blank %}
+            <div class="nurae-value-sets__description">{{ collection.description | strip_html | truncate: 100 }}</div>
+          {% else %}
+            <div class="nurae-value-sets__description">Select a collection and add your set details.</div>
+          {% endif %}
+
+          {% if card_url != blank %}
+            <a class="nurae-value-sets__link" href="{{ card_url }}">Shop this set <span aria-hidden="true">→</span></a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  #NuraeValueSets-{{ section.id }} {
+    --n-value-bar: {{ section.settings.bar_color }};
+    --n-value-ink: {{ section.settings.text_color }};
+    --n-value-accent: {{ section.settings.accent_color }};
+    padding: 48px 0 70px;
+    background: {{ section.settings.background }};
+    color: var(--n-value-ink);
+  }
+
+  #NuraeValueSets-{{ section.id }} *,
+  #NuraeValueSets-{{ section.id }} *::before,
+  #NuraeValueSets-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__bar {
+    width: min(1200px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 12px 18px;
+    background: var(--n-value-bar);
+    text-align: center;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__bar h2 {
+    margin: 0;
+    color: #fff;
+    font: 700 clamp(22px, 3vw, 34px)/1.2 var(--n-f-body, Arial, sans-serif);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__intro {
+    margin: 12px auto 30px;
+    color: var(--n-value-accent);
+    font: italic 400 16px/1.3 var(--n-f-display, Georgia, serif);
+    text-align: center;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: min(1200px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__card {
+    min-width: 0;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__image-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    background: #eadfd0;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__demo-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 7px 9px;
+    border-radius: 4px;
+    background: #292725;
+    color: #fff;
+    font: 700 8px/1 var(--n-f-body, Arial, sans-serif);
+    letter-spacing: .08em;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__image img,
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(145deg, #eadbc9, #fff8ed);
+    color: var(--n-value-ink);
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__placeholder span {
+    font: 400 30px/1 var(--n-f-display, Georgia, serif);
+    letter-spacing: .16em;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__placeholder small {
+    font: 600 9px/1 var(--n-f-body, Arial, sans-serif);
+    letter-spacing: .14em;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__copy {
+    padding-top: 12px;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__copy h3 {
+    margin: 0;
+    color: var(--n-value-accent);
+    font: 400 clamp(20px, 2.2vw, 29px)/1.15 var(--n-f-display, Georgia, serif);
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__copy h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__description {
+    min-height: 44px;
+    margin-top: 9px;
+    color: var(--n-value-ink);
+    font: 600 10px/1.55 var(--n-f-body, Arial, sans-serif);
+    letter-spacing: .045em;
+    text-transform: uppercase;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__link {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+    color: var(--n-value-ink);
+    font: 600 11px/1.2 var(--n-f-body, Arial, sans-serif);
+    letter-spacing: .08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  #NuraeValueSets-{{ section.id }} .nurae-value-sets__link:hover {
+    color: var(--n-value-accent);
+  }
+
+  @media (max-width: 749px) {
+    #NuraeValueSets-{{ section.id }} {
+      padding: 36px 0 48px;
+    }
+
+    #NuraeValueSets-{{ section.id }} .nurae-value-sets__grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      width: min(440px, calc(100% - 34px));
+    }
+
+    #NuraeValueSets-{{ section.id }} .nurae-value-sets__bar {
+      width: calc(100% - 22px);
+    }
+
+    #NuraeValueSets-{{ section.id }} .nurae-value-sets__copy h3 {
+      font-size: 25px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "NURAE value sets",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Value Sets"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "your skin goodies"
+    },
+    {
+      "type": "color",
+      "id": "bar_color",
+      "label": "Heading bar",
+      "default": "#C68B51"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#FFFCF7"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#292725"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#9B4A1A"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value_set",
+      "name": "Value set",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title override"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description override"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link override"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "NURAE value sets",
+      "blocks": [
+        { "type": "value_set" },
+        { "type": "value_set" },
+        { "type": "value_set" }
+      ]
+    }
+  ]
+}
+{% endschema %}

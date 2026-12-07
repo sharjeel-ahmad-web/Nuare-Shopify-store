@@ -1,0 +1,502 @@
+
+<section id="NuraeReels-{{ section.id }}" class="nurae-reels">
+  <div class="nr-container">
+
+    <div class="nr-header">
+      {% if section.settings.eyebrow != blank %}
+        <div class="nr-eyebrow">{{ section.settings.eyebrow | escape }}</div>
+      {% endif %}
+
+      <h2 class="nr-title">{{ section.settings.heading | escape }}</h2>
+
+      {% if section.settings.description != blank %}
+        <p class="nr-description">{{ section.settings.description | escape }}</p>
+      {% endif %}
+    </div>
+
+    <div class="nr-carousel-wrapper">
+
+      <button type="button" class="nr-arrow nr-prev" aria-label="Previous reels">
+        &#8592;
+      </button>
+
+      <div class="nr-track">
+
+        {% for block in section.blocks %}
+          {% liquid
+            assign reel_url = block.settings.reel_url | strip
+            assign reel_id = reel_url | split: 'reel/' | last | split: '/' | first | split: '?' | first
+          %}
+
+          {% if reel_id != blank and reel_url contains 'instagram.com' %}
+
+            <article class="nr-card" {{ block.shopify_attributes }}>
+
+              <div class="nr-video">
+                <iframe
+                  src="https://www.instagram.com/reel/{{ reel_id | escape }}/embed/"
+                  title="{{ block.settings.title | default: 'NURAE Instagram Reel' | escape }}"
+                  loading="lazy"
+                  allowfullscreen
+                  allow="encrypted-media; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
+              </div>
+
+              {% if block.settings.title != blank %}
+                <p class="nr-card-title">{{ block.settings.title | escape }}</p>
+              {% endif %}
+
+            </article>
+
+          {% endif %}
+        {% endfor %}
+
+      </div>
+
+      <button type="button" class="nr-arrow nr-next" aria-label="Next reels">
+        &#8594;
+      </button>
+
+    </div>
+
+    {% if section.settings.instagram_url != blank %}
+      <div class="nr-footer">
+        <a
+          href="{{ section.settings.instagram_url | escape }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nr-instagram-btn">
+
+          <svg viewBox="0 0 24 24" width="19" height="19"
+            fill="none" stroke="currentColor" stroke-width="1.7"
+            aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1"
+              fill="currentColor" stroke="none"/>
+          </svg>
+
+          {{ section.settings.button_label | escape }}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+#NuraeReels-{{ section.id }} {
+  --nr-bg: {{ section.settings.background }};
+  --nr-text: {{ section.settings.text_color }};
+  --nr-accent: {{ section.settings.accent_color }};
+
+  background: var(--nr-bg);
+  color: var(--nr-text);
+  padding: 75px 0 85px;
+  overflow: hidden;
+}
+
+#NuraeReels-{{ section.id }} * {
+  box-sizing: border-box;
+}
+
+#NuraeReels-{{ section.id }} .nr-container {
+  max-width: 1440px;
+  padding: 0 35px;
+  margin: 0 auto;
+}
+
+#NuraeReels-{{ section.id }} .nr-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 42px;
+}
+
+#NuraeReels-{{ section.id }} .nr-eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--nr-accent);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+#NuraeReels-{{ section.id }} .nr-title {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.15;
+  margin: 0 0 15px;
+  color: var(--nr-text);
+}
+
+#NuraeReels-{{ section.id }} .nr-description {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--nr-text);
+  opacity: .75;
+  margin: 0;
+}
+
+#NuraeReels-{{ section.id }} .nr-carousel-wrapper {
+  position: relative;
+}
+
+#NuraeReels-{{ section.id }} .nr-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 72px) / 4);
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 5px 0 15px;
+}
+
+#NuraeReels-{{ section.id }} .nr-track::-webkit-scrollbar {
+  display: none;
+}
+
+#NuraeReels-{{ section.id }} .nr-card {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+#NuraeReels-{{ section.id }} .nr-video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #e9dfd1;
+  border-radius: 5px;
+  position: relative;
+}
+
+#NuraeReels-{{ section.id }} .nr-video iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+
+#NuraeReels-{{ section.id }} .nr-card-title {
+  padding: 13px 4px 0;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: center;
+  color: var(--nr-text);
+}
+
+#NuraeReels-{{ section.id }} .nr-arrow {
+  position: absolute;
+  top: 45%;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--nr-text);
+  background: var(--nr-bg);
+  color: var(--nr-text);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .25s ease;
+}
+
+#NuraeReels-{{ section.id }} .nr-arrow:hover {
+  background: var(--nr-text);
+  color: var(--nr-bg);
+}
+
+#NuraeReels-{{ section.id }} .nr-prev {
+  left: -18px;
+}
+
+#NuraeReels-{{ section.id }} .nr-next {
+  right: -18px;
+}
+
+#NuraeReels-{{ section.id }} .nr-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 38px;
+}
+
+#NuraeReels-{{ section.id }} .nr-instagram-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 28px;
+  background: var(--nr-text);
+  color: var(--nr-bg);
+  border: 1px solid var(--nr-text);
+  border-radius: 40px;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: .3s ease;
+}
+
+#NuraeReels-{{ section.id }} .nr-instagram-btn:hover {
+  background: transparent;
+  color: var(--nr-text);
+}
+
+@media (max-width: 1000px) {
+  #NuraeReels-{{ section.id }} .nr-track {
+    grid-auto-columns: calc((100% - 48px) / 3);
+  }
+}
+
+@media (max-width: 600px) {
+  #NuraeReels-{{ section.id }} {
+    padding: 52px 0 60px;
+  }
+
+  #NuraeReels-{{ section.id }} .nr-container {
+    padding: 0 17px;
+  }
+
+  #NuraeReels-{{ section.id }} .nr-header {
+    margin-bottom: 28px;
+  }
+
+  #NuraeReels-{{ section.id }} .nr-track {
+    grid-auto-columns: 78%;
+    gap: 14px;
+  }
+
+  #NuraeReels-{{ section.id }} .nr-arrow {
+    display: none;
+  }
+
+  #NuraeReels-{{ section.id }} .nr-footer {
+    margin-top: 25px;
+  }
+}
+
+#NuraeReels-{{ section.id }} .nr-track {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+  padding-inline: 2px;
+}
+
+#NuraeReels-{{ section.id }} .nr-card {
+  border-radius: 14px;
+}
+
+#NuraeReels-{{ section.id }} .nr-video {
+  border: 1px solid color-mix(in srgb, var(--nr-text) 10%, transparent);
+  background: #e9dfd1;
+  box-shadow: 0 14px 30px -24px rgba(43,30,22,.5);
+}
+
+#NuraeReels-{{ section.id }} .nr-card-title {
+  min-height: 42px;
+  overflow-wrap: anywhere;
+}
+
+#NuraeReels-{{ section.id }} .nr-arrow:focus-visible,
+#NuraeReels-{{ section.id }} .nr-instagram-btn:focus-visible {
+  outline: 2px solid var(--nr-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  #NuraeReels-{{ section.id }} .nr-track {
+    scroll-padding-inline: 17px;
+  }
+}
+
+@media (max-width: 600px) {
+  #NuraeReels-{{ section.id }} .nr-track {
+    grid-auto-columns: min(82%, 360px);
+    margin-inline: -17px;
+    padding-inline: 17px 34px;
+  }
+
+  #NuraeReels-{{ section.id }} .nr-card-title {
+    font-size: 11px;
+  }
+
+  #NuraeReels-{{ section.id }} .nr-instagram-btn {
+    width: min(100%, 290px);
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #NuraeReels-{{ section.id }} .nr-track {
+    scroll-behavior: auto;
+  }
+}
+</style>
+
+<script>
+(function () {
+  function initNuraeReels() {
+    var section = document.getElementById(
+      'NuraeReels-{{ section.id }}'
+    );
+
+    if (!section) return;
+
+    if (section.dataset.initialized === 'true') return;
+    section.dataset.initialized = 'true';
+
+    var track = section.querySelector('.nr-track');
+    var next = section.querySelector('.nr-next');
+    var prev = section.querySelector('.nr-prev');
+
+    if (!track) return;
+
+    if (next) {
+      next.addEventListener('click', function () {
+        var card = track.querySelector('.nr-card');
+        var step = card ? card.getBoundingClientRect().width + 24 : track.clientWidth * 0.8;
+        track.scrollBy({
+          left: step,
+          behavior: 'smooth'
+        });
+      });
+    }
+
+    if (prev) {
+      prev.addEventListener('click', function () {
+        var card = track.querySelector('.nr-card');
+        var step = card ? card.getBoundingClientRect().width + 24 : track.clientWidth * 0.8;
+        track.scrollBy({
+          left: -step,
+          behavior: 'smooth'
+        });
+      });
+    }
+  }
+
+  initNuraeReels();
+
+  document.addEventListener('shopify:section:load', function (event) {
+    if (
+      event.target &&
+      event.target.querySelector('#NuraeReels-{{ section.id }}')
+    ) {
+      initNuraeReels();
+    }
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "NURAE Instagram Reels",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "THE NURAE EXPERIENCE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main heading",
+      "default": "Real Skin. Real Stories."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover the NURAE experience through our skincare community."
+    },
+    {
+      "type": "text",
+      "id": "instagram_url",
+      "label": "Instagram profile URL",
+      "default": "https://www.instagram.com/nuraebynimra.pk/"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Follow us on Instagram"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#F8F3EB"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#302018"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#AD7045"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reel",
+      "name": "Instagram Reel",
+      "settings": [
+        {
+          "type": "text",
+          "id": "reel_url",
+          "label": "Instagram Reel URL"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Reel title"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "NURAE Instagram Reels",
+      "blocks": [
+        {
+          "type": "reel",
+          "settings": {
+            "reel_url": "https://www.instagram.com/reel/Dfc1TX4xZXN/",
+            "title": "NURAE Reel 01"
+          }
+        },
+        {
+          "type": "reel",
+          "settings": {
+            "reel_url": "https://www.instagram.com/reel/DffCFOWAibk/",
+            "title": "NURAE Reel 02"
+          }
+        },
+        {
+          "type": "reel",
+          "settings": {
+            "reel_url": "https://www.instagram.com/reel/DfhlyWVsJZp/",
+            "title": "NURAE Reel 03"
+          }
+        },
+        {
+          "type": "reel",
+          "settings": {
+            "reel_url": "https://www.instagram.com/reel/Dfm0zaEIx2T/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+            "title": "NURAE Reel 04"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1e6d4"/>
+      <stop offset="1" stop-color="#d4c0a4"/>
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eee3d2"/>
+      <stop offset=".5" stop-color="#fffaf2"/>
+      <stop offset="1" stop-color="#d9c6ae"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <path d="M0 432q130-65 263 0t337 0v168H0z" fill="#c6ad8e" opacity=".3"/>
+  <circle cx="489" cy="105" r="94" fill="#fff" opacity=".22"/>
+  <ellipse cx="300" cy="498" rx="214" ry="29" fill="#69533d" opacity=".17"/>
+  <path d="M145 193h145l-18 280H163z" fill="url(#tube)" stroke="#d0bca3" stroke-width="3"/>
+  <path d="M145 193q72-66 145 0" fill="#b68e5e"/>
+  <rect x="197" y="471" width="42" height="31" rx="5" fill="#a68152"/>
+  <rect x="166" y="310" width="103" height="101" fill="#f2e7d8"/>
+  <text x="217" y="345" text-anchor="middle" fill="#876d4e" font-family="Georgia,serif" font-size="16">NURAE</text>
+  <text x="217" y="369" text-anchor="middle" fill="#68533c" font-family="Arial,sans-serif" font-size="9" letter-spacing="1">CLEANSE</text>
+  <text x="217" y="393" text-anchor="middle" fill="#a17c50" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">DEMO</text>
+  <rect x="338" y="239" width="133" height="233" rx="25" fill="#f8f3eb" stroke="#d0bca3" stroke-width="3"/>
+  <rect x="373" y="200" width="63" height="44" rx="8" fill="#c29b6b"/>
+  <rect x="358" y="324" width="93" height="98" fill="#eee3d3"/>
+  <text x="404" y="360" text-anchor="middle" fill="#876d4e" font-family="Georgia,serif" font-size="15">NURAE</text>
+  <text x="404" y="384" text-anchor="middle" fill="#68533c" font-family="Arial,sans-serif" font-size="9" letter-spacing="1">CLEANSING OIL</text>
+  <text x="404" y="406" text-anchor="middle" fill="#a17c50" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">DEMO</text>
+</svg>

@@ -1,0 +1,579 @@
+{% assign story_product = all_products['e-clarite-advanced-pigmentation-brightening-serum'] %}
+{% assign product_rating = story_product.metafields.reviews.rating.value %}
+{% assign story_rating = section.settings.rating | default: product_rating.rating %}
+{% assign story_review_count = section.settings.review_count | default: story_product.metafields.reviews.rating_count.value %}
+
+<section id="NuraeCustomerReviews-{{ section.id }}" class="nurae n-customer-reviews">
+  <div class="n-customer-reviews__inner">
+    <header class="n-customer-reviews__header">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {% if story_rating != blank or story_review_count != blank or section.settings.show_verified %}
+        <div class="n-customer-reviews__summary">
+          {% if story_rating != blank %}
+            {% assign story_rating_numeric = story_rating | plus: 0 %}
+            <span class="n-customer-reviews__stars" aria-label="{{ story_rating_numeric }} out of 5 stars">
+              {% for star in (1..5) %}
+                {% assign star_floor = star | minus: 1 %}
+                <span{% if story_rating_numeric >= star %}{% elsif story_rating_numeric > star_floor %} class="is-half"{% else %} class="is-empty"{% endif %} aria-hidden="true">★</span>
+              {% endfor %}
+            </span>
+            <span>{{ story_rating_numeric | round: 2 }} <span aria-hidden="true">★</span></span>
+          {% endif %}
+          {% if story_review_count != blank %}
+            <span class="n-customer-reviews__count">({{ story_review_count | escape }})</span>
+          {% endif %}
+          {% if section.settings.show_verified %}
+            <span class="n-customer-reviews__verified">
+              <span class="n-customer-reviews__verified-icon" aria-hidden="true">✓</span>
+              {{ section.settings.verified_label | escape }}
+            </span>
+          {% endif %}
+        </div>
+      {% endif %}
+    </header>
+
+    <div class="n-customer-reviews__stage" data-review-stage>
+      {% for block in section.blocks %}
+        {% assign customer_rating = block.settings.rating | plus: 0 %}
+        <article
+          class="n-customer-reviews__card{% if section.blocks.size == 1 and forloop.first %} is-active{% elsif forloop.index == 2 %} is-active{% elsif forloop.first %} is-prev{% elsif forloop.index == 3 %} is-next{% endif %}"
+          data-review-card
+          data-review-index="{{ forloop.index0 }}"
+          aria-hidden="{% if section.blocks.size == 1 and forloop.first or forloop.index == 2 or section.blocks.size == 2 and forloop.first %}false{% else %}true{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="n-customer-reviews__media">
+            {% if block.settings.video != blank %}
+              {{ block.settings.video | video_tag: controls: false, preload: 'metadata', playsinline: true, image_size: '600x' }}
+            {% elsif block.settings.video_url != blank %}
+              <video
+                preload="metadata"
+                playsinline
+                aria-label="{{ block.settings.customer_name | default: 'NURAE product preview' | escape }}"
+                {% if block.settings.poster != blank %}poster="{{ block.settings.poster | image_url: width: 720 }}"{% endif %}
+              >
+                <source src="{{ block.settings.video_url | escape }}" type="video/mp4">
+              </video>
+            {% elsif block.settings.poster != blank %}
+              {{ block.settings.poster | image_url: width: 720 | image_tag: loading: 'lazy', widths: '320,480,600,720', sizes: '(max-width: 600px) 52vw, 200px', alt: block.settings.customer_name | default: 'NURAE product preview' }}
+            {% else %}
+              <div class="n-customer-reviews__placeholder">
+                <span>Product video preview</span>
+              </div>
+            {% endif %}
+
+            <button
+              class="n-customer-reviews__play"
+              type="button"
+              data-review-play
+              aria-label="Play {{ block.settings.customer_name | default: 'NURAE product preview' | escape }} video"
+              {% if block.settings.video == blank and block.settings.video_url == blank %}disabled{% endif %}
+            >
+              <span aria-hidden="true">▶</span>
+            </button>
+
+            {% if customer_rating > 0 or block.settings.customer_name != blank or block.settings.verified %}
+              <div class="n-customer-reviews__caption">
+                {% if customer_rating > 0 %}
+                  <span class="n-customer-reviews__card-stars" aria-label="{{ customer_rating }} out of 5 stars">
+                    {% for star in (1..5) %}
+                      {% assign star_floor = star | minus: 1 %}
+                      <span{% if customer_rating >= star %}{% elsif customer_rating > star_floor %} class="is-half"{% else %} class="is-empty"{% endif %} aria-hidden="true">★</span>
+                    {% endfor %}
+                  </span>
+                {% endif %}
+                {% if block.settings.customer_name != blank or block.settings.verified %}
+                  <span class="n-customer-reviews__customer">
+                    {{ block.settings.customer_name | default: 'Customer' | escape }}
+                    {% if block.settings.verified %}
+                      <span class="n-customer-reviews__customer-check" aria-label="Verified customer">✓</span>
+                    {% endif %}
+                  </span>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if section.blocks.size > 1 %}
+      <div class="n-customer-reviews__navigation">
+        <button type="button" data-review-prev aria-label="Previous product preview">‹</button>
+        <button type="button" data-review-next aria-label="Next product preview">›</button>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  #NuraeCustomerReviews-{{ section.id }} {
+    padding: 48px 0 42px;
+    background: {{ section.settings.background }};
+    color: {{ section.settings.text_color }};
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} *,
+  #NuraeCustomerReviews-{{ section.id }} *::before,
+  #NuraeCustomerReviews-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__inner {
+    width: min(760px, calc(100% - 32px));
+    margin-inline: auto;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__header {
+    min-height: 65px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__header h2 {
+    margin: 0;
+    color: {{ section.settings.text_color }};
+    font: 400 clamp(24px, 3.2vw, 30px)/1.2 var(--n-f-body, Arial, sans-serif);
+    letter-spacing: .005em;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 6px;
+    color: {{ section.settings.text_color }};
+    font: 400 12px/1.2 var(--n-f-body, Arial, sans-serif);
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__stars {
+    color: #E8A18F;
+    font-size: 17px;
+    letter-spacing: -2px;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__stars .is-half {
+    background: linear-gradient(90deg, #E8A18F 50%, rgba(255, 255, 255, .55) 50%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__stars .is-empty {
+    opacity: .48;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 4px;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__verified-icon {
+    display: inline-grid;
+    width: 13px;
+    height: 13px;
+    place-items: center;
+    background: var(--n-gold, #9B4A1A);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__stage {
+    position: relative;
+    height: 360px;
+    overflow: hidden;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 145px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(.98);
+    transition: transform .35s ease, opacity .35s ease, width .35s ease;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card.is-active,
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card.is-prev,
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card.is-next {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card.is-active {
+    z-index: 2;
+    width: 200px;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card.is-prev {
+    left: calc(50% - 190px);
+    transform: translate(-50%, -50%) scale(.98);
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card.is-next {
+    left: calc(50% + 190px);
+    transform: translate(-50%, -50%) scale(.98);
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    border-radius: 7px;
+    background: #888;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .13);
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__media video,
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__media img,
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__placeholder {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #858585 0 32%, #b3a092 32% 100%);
+    color: #fff;
+    font: 500 11px/1.4 var(--n-f-body, Arial, sans-serif);
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .55);
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__play {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    padding: 0 0 0 3px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--n-gold, #9B4A1A);
+    color: #fff;
+    font-size: 17px;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__play:disabled {
+    cursor: default;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card.is-playing .n-customer-reviews__play {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__media video[controls] {
+    cursor: pointer;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__caption {
+    position: absolute;
+    z-index: 2;
+    right: 8px;
+    bottom: 13px;
+    left: 8px;
+    display: grid;
+    justify-items: center;
+    gap: 1px;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .7);
+    pointer-events: none;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card-stars {
+    color: #E8A18F;
+    font-size: 19px;
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card-stars .is-half {
+    background: linear-gradient(90deg, #E8A18F 50%, rgba(255, 255, 255, .55) 50%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card-stars .is-empty {
+    opacity: .48;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__customer {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font: 600 12px/1.3 var(--n-f-body, Arial, sans-serif);
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__customer-check {
+    display: inline-grid;
+    width: 13px;
+    height: 13px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #575757;
+    font-size: 9px;
+    text-shadow: none;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__navigation {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 12px;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__navigation button {
+    display: grid;
+    width: 26px;
+    height: 34px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #111;
+    font: 300 32px/1 Arial, sans-serif;
+    cursor: pointer;
+  }
+
+  #NuraeCustomerReviews-{{ section.id }} :focus-visible {
+    outline: 2px solid var(--n-gold, #9B4A1A);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 600px) {
+    #NuraeCustomerReviews-{{ section.id }} {
+      padding: 40px 0 32px;
+    }
+
+    #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__inner {
+      width: 100%;
+    }
+
+    #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__header {
+      margin: 0 14px 14px;
+    }
+
+    #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__summary {
+      flex-wrap: wrap;
+      font-size: 11px;
+    }
+
+    #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__stage {
+      height: min(100vw, 390px);
+    }
+
+    #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card {
+      width: 38vw;
+    }
+
+    #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card.is-active {
+      width: min(52vw, 205px);
+    }
+
+    #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card.is-prev {
+      left: calc(50% - 35vw);
+    }
+
+    #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card.is-next {
+      left: calc(50% + 35vw);
+    }
+
+    #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__play {
+      width: 36px;
+      height: 36px;
+      font-size: 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #NuraeCustomerReviews-{{ section.id }} .n-customer-reviews__card {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const section = document.getElementById('NuraeCustomerReviews-{{ section.id }}');
+    if (!section || section.dataset.bound === 'true') return;
+    section.dataset.bound = 'true';
+
+    const cards = Array.from(section.querySelectorAll('[data-review-card]'));
+    if (!cards.length) return;
+
+    let activeIndex = cards.length > 1 ? 1 : 0;
+
+    const setActive = (index) => {
+      activeIndex = (index + cards.length) % cards.length;
+      cards.forEach((card, cardIndex) => {
+        const previousIndex = (activeIndex - 1 + cards.length) % cards.length;
+        const nextIndex = (activeIndex + 1) % cards.length;
+        card.classList.toggle('is-active', cardIndex === activeIndex);
+        card.classList.toggle('is-prev', cards.length > 2 && cardIndex === previousIndex);
+        card.classList.toggle('is-next', cards.length > 1 && cardIndex === nextIndex);
+        card.setAttribute('aria-hidden', cardIndex === activeIndex || cardIndex === previousIndex || cardIndex === nextIndex ? 'false' : 'true');
+      });
+
+      cards.forEach((card) => {
+        const video = card.querySelector('video');
+        if (video && !video.paused) video.pause();
+        card.classList.remove('is-playing');
+        if (video) video.controls = false;
+      });
+    };
+
+    cards.forEach((card, index) => {
+      const video = card.querySelector('video');
+      const playButton = card.querySelector('[data-review-play]');
+
+      playButton?.addEventListener('click', () => {
+        if (!video) return;
+        setActive(index);
+        video.controls = true;
+        video.play().then(() => {
+          card.classList.add('is-playing');
+        }).catch((error) => {
+          video.controls = false;
+          console.error('Unable to play customer review video.', error);
+        });
+      });
+
+      video?.addEventListener('pause', () => card.classList.remove('is-playing'));
+      video?.addEventListener('ended', () => {
+        card.classList.remove('is-playing');
+        video.controls = false;
+      });
+
+      card.addEventListener('click', (event) => {
+        if (event.target.closest('button, video')) return;
+        setActive(index);
+      });
+    });
+
+    section.querySelector('[data-review-prev]')?.addEventListener('click', () => setActive(activeIndex - 1));
+    section.querySelector('[data-review-next]')?.addEventListener('click', () => setActive(activeIndex + 1));
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Customer video reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real Customer Stories"
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Overall rating (optional manual override)",
+      "info": "Leave blank to use the product's actual Shopify rating."
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review count (optional manual override)",
+      "info": "Leave blank to use the product's actual Shopify review count."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_verified",
+      "label": "Show verified summary badge",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "verified_label",
+      "label": "Verified badge text",
+      "default": "Verified"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#171717"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer review video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Customer video"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "MP4 video URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Video poster (optional)"
+        },
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "Customer name",
+          "info": "Use the customer’s approved display name. Replace demo labels before launch."
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Customer rating",
+          "min": 0,
+          "max": 5,
+          "step": 0.5,
+          "default": 0
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified customer",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "NURAE customer video reviews",
+      "blocks": [
+        { "type": "review" },
+        { "type": "review" },
+        { "type": "review" }
+      ]
+    }
+  ]
+}
+{% endschema %}

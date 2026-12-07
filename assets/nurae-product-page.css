@@ -1,0 +1,326 @@
+.nurae-product-tabs {
+  padding: 26px 20px 34px;
+  background: var(--n-stone, #E8D8C5);
+}
+
+.nurae-product-tabs__inner {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.nurae-product-tabs__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid rgba(43, 30, 22, .2);
+}
+
+.nurae-product-tabs__tab {
+  position: relative;
+  min-height: 48px;
+  padding: 12px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--n-muted, #5D4A3F);
+  font: 600 12px/1.2 var(--n-f-body, Arial, sans-serif);
+  letter-spacing: .12em;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nurae-product-tabs__tab::after {
+  position: absolute;
+  right: 12%;
+  bottom: -1px;
+  left: 12%;
+  height: 2px;
+  background: transparent;
+  content: "";
+}
+
+.nurae-product-tabs__tab.is-active {
+  color: var(--n-ink, #26180F);
+}
+
+.nurae-product-tabs__tab.is-active::after {
+  background: var(--n-gold, #9B4A1A);
+}
+
+.nurae-product-tabs__tab:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--n-gold, #9B4A1A);
+  outline-offset: -3px;
+}
+
+.nurae-product-tabs__panel {
+  margin-top: 12px;
+  padding: clamp(20px, 4vw, 34px);
+  border-radius: 8px;
+  background: #FFFCF7;
+  color: var(--n-ink, #26180F);
+}
+
+.nurae-product-tabs__panel[hidden] {
+  display: none;
+}
+
+.nurae-product-tabs__content {
+  max-width: 100%;
+  font: 400 14px/1.7 var(--n-f-body, Arial, sans-serif);
+}
+
+.nurae-product-tabs__content h2 {
+  margin: 0 0 12px;
+  color: var(--n-ink, #26180F);
+  font: 600 clamp(17px, 2vw, 21px)/1.3 var(--n-f-body, Arial, sans-serif);
+}
+
+.nurae-product-tabs__content p + p,
+.nurae-product-tabs__content p + ul,
+.nurae-product-tabs__content ul + p {
+  margin-top: 12px;
+}
+
+.nurae-product-tabs__content ul,
+.nurae-product-tabs__content ol {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+.nurae-product-tabs__content li + li {
+  margin-top: 5px;
+}
+
+.nurae-product-tabs__content strong {
+  color: var(--n-ink, #26180F);
+}
+
+.nurae-product-reviews {
+  padding: 72px 20px;
+  background: #FFFCF7;
+}
+
+.nurae-product-reviews__inner {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+
+.nurae-product-reviews__header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.nurae-product-reviews__header h2 {
+  margin: 10px 0 0;
+  color: var(--n-ink, #26180F);
+  font: 400 clamp(30px, 4vw, 44px)/1.15 var(--n-f-display, Georgia, serif);
+}
+
+.nurae-product-reviews__summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  color: var(--n-muted, #5D4A3F);
+  font: 400 14px/1.4 var(--n-f-body, Arial, sans-serif);
+}
+
+.nurae-product-reviews__stars {
+  color: var(--n-gold, #9B4A1A);
+  letter-spacing: 2px;
+}
+
+.nurae-product-reviews__widget {
+  min-height: 80px;
+}
+
+@media (max-width: 900px) {
+  #MainContent .nurae#shop {
+    padding-top: 28px !important;
+    padding-bottom: 40px !important;
+  }
+
+  #MainContent .nurae#shop .n-pdp {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr) !important;
+    gap: clamp(12px, 3vw, 24px) !important;
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  #MainContent .nurae#shop .n-gallery {
+    position: static;
+    gap: 6px;
+  }
+
+  #MainContent .nurae#shop .n-stage img {
+    aspect-ratio: 1 / 1.05;
+    object-fit: cover;
+  }
+
+  #MainContent .nurae#shop .n-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    overflow: visible;
+  }
+
+  #MainContent .nurae#shop .n-thumbs button {
+    flex: unset;
+  }
+
+  #MainContent .nurae#shop .n-info {
+    min-width: 0;
+  }
+
+  #MainContent .nurae#shop .n-info h1,
+  #MainContent .nurae#shop .n-info h2 {
+    margin-top: 7px;
+    font-size: clamp(20px, 4.8vw, 31px);
+    line-height: 1.12;
+  }
+
+  #MainContent .nurae#shop .n-eyebrow {
+    font-size: 9px;
+    letter-spacing: .12em;
+  }
+
+  #MainContent .nurae#shop .n-info .n-sub {
+    margin-top: 5px;
+    font-size: clamp(12px, 2.6vw, 16px);
+    line-height: 1.35;
+  }
+
+  #MainContent .nurae#shop .n-price-row {
+    gap: 7px;
+    margin-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  #MainContent .nurae#shop .n-price {
+    font-size: clamp(19px, 4vw, 27px);
+  }
+
+  #MainContent .nurae#shop .n-price-row s {
+    font-size: 13px;
+  }
+
+  #MainContent .nurae#shop .n-price-row small {
+    font-size: 10px;
+  }
+
+  #MainContent .nurae#shop .n-info .n-desc {
+    gap: 7px;
+    margin-top: 12px;
+    font-size: clamp(10px, 2.2vw, 13px);
+    line-height: 1.5;
+  }
+
+  #MainContent .nurae#shop .n-opt-label {
+    margin: 14px 0 7px;
+    font-size: 9px;
+  }
+
+  #MainContent .nurae#shop .n-chip span {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  #MainContent .nurae#shop .n-buy {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin-top: 14px;
+  }
+
+  #MainContent .nurae#shop .n-qty {
+    width: max-content;
+    min-height: 34px;
+  }
+
+  #MainContent .nurae#shop .n-qty button {
+    width: 32px;
+    height: 32px;
+  }
+
+  #MainContent .nurae#shop .n-buy .n-btn {
+    width: 100%;
+    min-height: 38px;
+    padding: 10px 6px;
+    font-size: 9px;
+    letter-spacing: .1em;
+  }
+
+  #MainContent .nurae#shop .n-promise {
+    grid-template-columns: 20px 1fr;
+    gap: 4px 8px;
+    margin-top: 12px;
+    padding: 9px;
+  }
+
+  #MainContent .nurae#shop .n-promise .n-big {
+    font-size: 20px;
+  }
+
+  #MainContent .nurae#shop .n-promise b {
+    font-size: 9px;
+  }
+
+  #MainContent .nurae#shop .n-promise span:not(.n-big) {
+    font-size: 10px;
+  }
+
+  #MainContent .nurae#shop .n-ship-list {
+    gap: 4px 8px;
+    margin-top: 8px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  #MainContent .nurae#shop .n-pdp {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .nurae-product-tabs {
+    padding: 14px 12px 20px;
+  }
+
+  .nurae-product-tabs__tab {
+    min-height: 42px;
+    padding: 9px 3px;
+    font-size: 9px;
+    letter-spacing: .07em;
+  }
+
+  .nurae-product-tabs__panel {
+    padding: 18px 16px;
+  }
+
+  .nurae-product-tabs__content {
+    font-size: 12px;
+  }
+
+  .nurae-product-reviews {
+    padding: 48px 14px;
+  }
+
+  .nurae-product-reviews__header {
+    margin-bottom: 20px;
+  }
+
+  .nurae-product-reviews__summary {
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nurae-product-tabs__tab,
+  .nurae-product-tabs__tab::after {
+    transition: none !important;
+  }
+}

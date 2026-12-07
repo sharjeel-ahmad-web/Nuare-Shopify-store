@@ -1,0 +1,257 @@
+{% assign journal_url = blog.url | default: '/blogs/news' %}
+
+<div class="nurae-journal" data-nurae-journal>
+  <section class="nurae nurae-journal-index" data-journal-index>
+    <header class="nurae-journal-index__header">
+      <p class="n-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1>{{ section.settings.heading | escape }}</h1>
+      {% if section.settings.intro != blank %}
+        <p>{{ section.settings.intro | escape }}</p>
+      {% endif %}
+    </header>
+
+    <div class="nurae-journal-index__grid">
+      {% if section.settings.blog != blank and section.settings.blog.articles_count > 0 %}
+        {% for article in section.settings.blog.articles limit: section.settings.post_limit %}
+          <article class="nurae-journal-index__card">
+            <a class="nurae-journal-index__image" href="{{ article.url }}">
+              {% if article.image != blank %}
+                {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(max-width: 700px) 100vw, 33vw', alt: article.image.alt | default: article.title }}
+              {% else %}
+                {{ 'blog-apparel-1' | placeholder_svg_tag: 'nurae-journal-index__placeholder' }}
+              {% endif %}
+            </a>
+            <div class="nurae-journal-index__card-copy">
+              <p class="n-eyebrow">{{ section.settings.card_label | escape }}</p>
+              <h2><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+              <p>{{ article.excerpt_or_content | strip_html | strip | truncatewords: 24 }}</p>
+              <a class="nurae-journal-index__read" href="{{ article.url }}">Read the story <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        {% for block in section.blocks %}
+          {% assign story_slug = block.settings.slug | url_encode %}
+          {% assign story_url = journal_url | append: '?story=' | append: story_slug %}
+          <article class="nurae-journal-index__card" {{ block.shopify_attributes }}>
+            <a class="nurae-journal-index__image" href="{{ story_url }}">
+              <img
+                src="{{ block.settings.hero_image_asset | asset_url }}"
+                alt="{{ block.settings.hero_alt | escape }}"
+                loading="lazy"
+                width="900"
+                height="900"
+              >
+            </a>
+            <div class="nurae-journal-index__card-copy">
+              <p class="n-eyebrow">{{ block.settings.category | escape }}</p>
+              <h2><a href="{{ story_url }}">{{ block.settings.title | escape }}</a></h2>
+              <p>{{ block.settings.excerpt | escape }}</p>
+              <a class="nurae-journal-index__read" href="{{ story_url }}">Read the story <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </section>
+
+  <div class="nurae-journal-stories" data-journal-stories>
+    {% for block in section.blocks %}
+      {% capture story_body %}
+        {% if block.settings.intro != blank %}
+          <div class="rte">{{ block.settings.intro }}</div>
+        {% endif %}
+        {% if block.settings.image_one_asset != blank %}
+          <figure class="nurae-journal-story__image">
+            <img
+              src="{{ block.settings.image_one_asset | asset_url }}"
+              alt="{{ block.settings.image_one_alt | escape }}"
+              loading="lazy"
+              width="1200"
+              height="900"
+            >
+            {% if block.settings.image_one_caption != blank %}
+              <figcaption>{{ block.settings.image_one_caption | escape }}</figcaption>
+            {% endif %}
+          </figure>
+        {% endif %}
+        {% if block.settings.middle != blank %}
+          <div class="rte">{{ block.settings.middle }}</div>
+        {% endif %}
+        {% if block.settings.image_two_asset != blank %}
+          <figure class="nurae-journal-story__image">
+            <img
+              src="{{ block.settings.image_two_asset | asset_url }}"
+              alt="{{ block.settings.image_two_alt | escape }}"
+              loading="lazy"
+              width="1200"
+              height="900"
+            >
+            {% if block.settings.image_two_caption != blank %}
+              <figcaption>{{ block.settings.image_two_caption | escape }}</figcaption>
+            {% endif %}
+          </figure>
+        {% endif %}
+        {% if block.settings.outro != blank %}
+          <div class="rte">{{ block.settings.outro }}</div>
+        {% endif %}
+      {% endcapture %}
+      {% assign story_hero = block.settings.hero_image_asset | asset_url %}
+      {% render 'nurae-journal-story',
+        story_slug: block.settings.slug,
+        title: block.settings.title,
+        category: block.settings.category,
+        excerpt: block.settings.excerpt,
+        reading_time: block.settings.reading_time,
+        hero_src: story_hero,
+        hero_alt: block.settings.hero_alt,
+        content_html: story_body,
+        back_url: journal_url
+      %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "NURAE Journal",
+  "tag": "section",
+  "class": "section-nurae-journal",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Notes for your routine"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BLOG POSTS"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "Thoughtful, practical skincare guidance for the everyday."
+    },
+    {
+      "type": "text",
+      "id": "card_label",
+      "label": "Article card label",
+      "default": "From the journal"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "Number of live articles",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Journal story",
+      "settings": [
+        {
+          "type": "text",
+          "id": "slug",
+          "label": "Story URL key",
+          "info": "Use lowercase words and hyphens."
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category",
+          "default": "Routine notes"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "A thoughtful skincare routine"
+        },
+        {
+          "type": "text",
+          "id": "excerpt",
+          "label": "Short introduction",
+          "default": "A clear, practical guide to everyday skincare."
+        },
+        {
+          "type": "text",
+          "id": "reading_time",
+          "label": "Reading time",
+          "default": "4 min read"
+        },
+        {
+          "type": "text",
+          "id": "hero_image_asset",
+          "label": "Hero image asset filename"
+        },
+        {
+          "type": "text",
+          "id": "hero_alt",
+          "label": "Hero image description"
+        },
+        {
+          "type": "richtext",
+          "id": "intro",
+          "label": "Article introduction",
+          "default": "<p>Begin with a helpful introduction to this skincare topic.</p>"
+        },
+        {
+          "type": "text",
+          "id": "image_one_asset",
+          "label": "First inline image asset filename"
+        },
+        {
+          "type": "text",
+          "id": "image_one_alt",
+          "label": "First inline image description"
+        },
+        {
+          "type": "text",
+          "id": "image_one_caption",
+          "label": "First image caption"
+        },
+        {
+          "type": "richtext",
+          "id": "middle",
+          "label": "Article middle",
+          "default": "<p>Add the main guidance for this article.</p>"
+        },
+        {
+          "type": "text",
+          "id": "image_two_asset",
+          "label": "Second inline image asset filename"
+        },
+        {
+          "type": "text",
+          "id": "image_two_alt",
+          "label": "Second inline image description"
+        },
+        {
+          "type": "text",
+          "id": "image_two_caption",
+          "label": "Second image caption"
+        },
+        {
+          "type": "richtext",
+          "id": "outro",
+          "label": "Article conclusion",
+          "default": "<p>Close with a practical, realistic takeaway.</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "main": {
+      "type": "nurae-about-page",
+      "blocks": {
+        "principle_1": {
+          "type": "principle",
+          "settings": {
+            "heading": "Focused formulas",
+            "text": "Thoughtful products start with a clear purpose and a specific place in a routine."
+          }
+        },
+        "principle_2": {
+          "type": "principle",
+          "settings": {
+            "heading": "Actives, clearly stated",
+            "text": "We make the featured actives easy to find, so you can choose with more context."
+          }
+        },
+        "principle_3": {
+          "type": "principle",
+          "settings": {
+            "heading": "Everyday care",
+            "text": "Simple, repeatable steps can help make skincare feel more approachable."
+          }
+        }
+      },
+      "block_order": [
+        "principle_1",
+        "principle_2",
+        "principle_3"
+      ],
+      "settings": {
+        "eyebrow": "OUR APPROACH",
+        "heading": "Skincare, with purpose.",
+        "intro": "<p>NURAE is a skincare label built around focused formulas and clearly stated actives. We believe good everyday care should feel considered, understandable and easy to make your own.</p>",
+        "hero_image": "",
+        "hero_image_alt": "NURAE E-Clarité skincare",
+        "featured_product": "e-clarite-advanced-pigmentation-brightening-serum",
+        "button_label": "Discover E-Clarité",
+        "button_link": "",
+        "principles_eyebrow": "THE NURAE POINT OF VIEW",
+        "principles_heading": "A thoughtful approach to everyday skincare.",
+        "principles_intro": "A few guiding ideas shape the way we think about a routine.",
+        "closing_eyebrow": "A ROUTINE THAT FEELS LIKE YOURS",
+        "closing_heading": "Start with one considered step.",
+        "closing_text": "<p>Explore E-Clarité, NURAE’s daily serum formulated to help improve the appearance of dark spots and uneven-looking tone. Read the directions, patch test before first use and make it part of a routine that works for you.</p>",
+        "closing_button_label": "Meet E-Clarité"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

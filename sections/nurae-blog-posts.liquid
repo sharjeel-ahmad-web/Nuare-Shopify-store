@@ -1,0 +1,401 @@
+<section id="NuraeBlogPosts-{{ section.id }}" class="nurae n-blog-posts">
+  <div class="n-blog-posts__inner">
+    {% if section.settings.heading != blank %}
+      <h2 class="n-blog-posts__heading">{{ section.settings.heading | escape }}</h2>
+    {% endif %}
+
+    {% if section.settings.blog != blank and section.settings.blog.articles_count > 0 %}
+      <div class="n-blog-posts__grid">
+        {% for article in section.settings.blog.articles limit: section.settings.post_limit %}
+          <article class="n-blog-posts__card">
+            <a class="n-blog-posts__image" href="{{ article.url }}">
+              {% if article.image != blank %}
+                {{ article.image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240,360,540,720', sizes: '(max-width: 600px) 24vw, (max-width: 990px) 45vw, 280px', alt: article.image.alt | default: article.title }}
+              {% else %}
+                {{ 'blog-apparel-1' | placeholder_svg_tag: 'n-blog-posts__placeholder' }}
+              {% endif %}
+            </a>
+
+            <h3 class="n-blog-posts__title">
+              <a href="{{ article.url }}">{{ article.title | escape }}</a>
+            </h3>
+
+            {% if section.settings.show_date %}
+              <p class="n-blog-posts__date">{{ article.published_at | date: '%B %d, %Y' | upcase }}</p>
+            {% endif %}
+
+            {% if section.settings.show_excerpt %}
+              <p class="n-blog-posts__excerpt">{{ article.excerpt_or_content | strip_html | strip | truncatewords: 24 }}</p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% elsif section.blocks.size > 0 %}
+      <div class="n-blog-posts__grid">
+        {% for block in section.blocks %}
+          <article class="n-blog-posts__card" {{ block.shopify_attributes }}>
+            <a class="n-blog-posts__image" href="{{ block.settings.url | default: section.settings.blog.url }}">
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240,360,540,720', sizes: '(max-width: 600px) 24vw, (max-width: 990px) 45vw, 280px', alt: block.settings.title }}
+              {% else %}
+                {% assign fallback_image = 'nurae-product-' | append: forloop.index | append: '.webp' %}
+                <img src="{{ fallback_image | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy" width="720" height="720">
+              {% endif %}
+            </a>
+
+            <h3 class="n-blog-posts__title">
+              {% if block.settings.url != blank %}
+                <a href="{{ block.settings.url }}">{{ block.settings.title | escape }}</a>
+              {% else %}
+                {{ block.settings.title | escape }}
+              {% endif %}
+            </h3>
+
+            {% if block.settings.date != blank %}
+              <p class="n-blog-posts__date">{{ block.settings.date | escape | upcase }}</p>
+            {% endif %}
+
+            {% if block.settings.excerpt != blank %}
+              <p class="n-blog-posts__excerpt">{{ block.settings.excerpt | escape }}</p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% elsif section.settings.blog == blank %}
+      <p class="n-blog-posts__empty">Choose a blog in the theme editor or add sample post cards.</p>
+    {% else %}
+      <p class="n-blog-posts__empty">No articles have been published to this blog yet.</p>
+    {% endif %}
+
+    {% if section.settings.blog != blank and section.settings.show_view_all %}
+      <a class="n-blog-posts__view-all" href="{{ section.settings.blog.url }}">
+        {{ section.settings.button_label | escape }}
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  #NuraeBlogPosts-{{ section.id }} {
+    padding: 48px 0 42px;
+    background: {{ section.settings.background }};
+    color: {{ section.settings.text_color }};
+  }
+
+  #NuraeBlogPosts-{{ section.id }} *,
+  #NuraeBlogPosts-{{ section.id }} *::before,
+  #NuraeBlogPosts-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__inner {
+    width: min(1200px, calc(100% - 40px));
+    margin-inline: auto;
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__heading {
+    margin: 0 0 28px;
+    color: {{ section.settings.text_color }};
+    font: 700 clamp(22px, 3vw, 28px)/1.2 var(--n-f-body, Arial, sans-serif);
+    letter-spacing: .035em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__card {
+    min-width: 0;
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__image {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: #f3ece7;
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__image img,
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__image:hover img {
+    transform: scale(1.035);
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__title {
+    margin: 9px 8px 0;
+    color: {{ section.settings.text_color }};
+    font: 400 clamp(14px, 1.5vw, 18px)/1.22 var(--n-f-body, Arial, sans-serif);
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__date {
+    margin: 7px 8px 0;
+    color: #77716e;
+    font: 500 8px/1.35 var(--n-f-body, Arial, sans-serif);
+    letter-spacing: .055em;
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__excerpt {
+    margin: 7px 8px 0;
+    color: #77716e;
+    font: 400 11px/1.55 var(--n-f-body, Arial, sans-serif);
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__view-all {
+    display: flex;
+    width: fit-content;
+    min-width: 96px;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    margin: 34px auto 0;
+    padding: 9px 18px;
+    border-radius: 7px;
+    background: {{ section.settings.button_color }};
+    color: {{ section.settings.button_text_color }};
+    font: 500 11px/1.2 var(--n-f-body, Arial, sans-serif);
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__view-all:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .12);
+  }
+
+  #NuraeBlogPosts-{{ section.id }} .n-blog-posts__empty {
+    margin: 24px 0;
+    color: #77716e;
+    font: 400 13px/1.5 var(--n-f-body, Arial, sans-serif);
+    text-align: center;
+  }
+
+  @media (max-width: 749px) {
+    #NuraeBlogPosts-{{ section.id }} {
+      padding: 38px 0 34px;
+    }
+
+    #NuraeBlogPosts-{{ section.id }} .n-blog-posts__inner {
+      width: calc(100% - 26px);
+    }
+
+    #NuraeBlogPosts-{{ section.id }} .n-blog-posts__heading {
+      margin-bottom: 22px;
+    }
+
+    #NuraeBlogPosts-{{ section.id }} .n-blog-posts__grid {
+      gap: 12px 8px;
+    }
+
+    #NuraeBlogPosts-{{ section.id }} .n-blog-posts__title {
+      margin: 7px 5px 0;
+      font-size: clamp(12px, 3.2vw, 15px);
+      line-height: 1.2;
+    }
+
+    #NuraeBlogPosts-{{ section.id }} .n-blog-posts__date {
+      margin: 6px 5px 0;
+      font-size: 7px;
+    }
+
+    #NuraeBlogPosts-{{ section.id }} .n-blog-posts__excerpt {
+      margin: 6px 5px 0;
+      font-size: 9px;
+      line-height: 1.5;
+    }
+
+    #NuraeBlogPosts-{{ section.id }} .n-blog-posts__view-all {
+      margin-top: 26px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    #NuraeBlogPosts-{{ section.id }} .n-blog-posts__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 12px;
+    }
+
+    #NuraeBlogPosts-{{ section.id }} .n-blog-posts__title {
+      font-size: 14px;
+    }
+
+    #NuraeBlogPosts-{{ section.id }} .n-blog-posts__excerpt {
+      font-size: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #NuraeBlogPosts-{{ section.id }} .n-blog-posts__image img,
+    #NuraeBlogPosts-{{ section.id }} .n-blog-posts__view-all {
+      transition: none;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "NURAE blog posts",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Blog Posts"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "Posts to show",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show publish date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View all button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View all"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#292725"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button background",
+      "default": "#F4BBC8"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#292725"
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Sample post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "A simple daily skincare routine"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Date (optional)"
+        },
+        {
+          "type": "textarea",
+          "id": "excerpt",
+          "label": "Excerpt",
+          "default": "A few thoughtful steps can make it easier to build a skincare routine that works for you."
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NURAE blog posts",
+      "blocks": [
+        {
+          "type": "post",
+          "settings": {
+            "title": "Salicylic acid and a balanced skincare routine",
+            "excerpt": "Learn where salicylic acid can fit into a gentle, consistent routine."
+          }
+        },
+        {
+          "type": "post",
+          "settings": {
+            "title": "How to layer your everyday skincare",
+            "excerpt": "A simple guide to applying your daily skincare products in order."
+          }
+        },
+        {
+          "type": "post",
+          "settings": {
+            "title": "Understanding the look of post-acne marks",
+            "excerpt": "Explore common causes of visible post-acne marks and ways to care for skin."
+          }
+        },
+        {
+          "type": "post",
+          "settings": {
+            "title": "Why consistency matters in skincare",
+            "excerpt": "Small, repeatable steps can help make a skincare routine easier to maintain."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

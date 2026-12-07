@@ -1,0 +1,297 @@
+{%- render 'nurae-product', p: product, is_main: true, section: section -%}
+
+{% schema %}
+{
+  "name": "NURAE product page",
+  "tag": "div",
+  "class": "n-product-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section anchor ID",
+      "default": "shop",
+      "info": "Menu links like /#shop scroll here."
+    },
+    {
+      "type": "checkbox",
+      "id": "history",
+      "label": "Update the URL when a variant is selected",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Sticky buy bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_bar",
+      "label": "Show sticky buy bar while scrolling",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sticky_title",
+      "label": "Bar title",
+      "info": "Leave empty to use the product title."
+    },
+    {
+      "type": "text",
+      "id": "sticky_button",
+      "label": "Bar button label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "eyebrow",
+      "name": "Eyebrow",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "NURAE · Serum · 30 ml"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title override",
+          "info": "Leave empty to use the product title."
+        }
+      ]
+    },
+    {
+      "type": "subtitle",
+      "name": "Subtitle",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Advanced Pigmentation & Brightening Serum",
+          "info": "Tip: connect a product metafield with the dynamic source button."
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_badge",
+          "label": "Show “Save %” badge",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Note under price",
+          "default": "Free shipping. Delivered in 3–5 days."
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "use_product_description",
+          "label": "Use the product description",
+          "default": true
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text (used when the product has no description)",
+          "default": "<p>Designed to fade stubborn dark spots, post-acne marks and visible hyperpigmentation. E-Clarité pairs Vitamin C, Tranexamic Acid and 4-Butylresorcinol with four supporting actives to balance uneven discoloration, brighten dull skin and refine texture.</p><p>Lightweight and fast-absorbing, with no heavy or greasy residue. Suitable for daily use.</p>"
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Products with variants show a chip for each option value. Single-variant products show the label below."
+        },
+        {
+          "type": "text",
+          "id": "static_label",
+          "label": "Single-variant label",
+          "default": "Size"
+        },
+        {
+          "type": "text",
+          "id": "static_value",
+          "label": "Single-variant value",
+          "default": "30 ml / 1.01 fl oz"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_quantity",
+          "label": "Show quantity selector",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "add_label",
+          "label": "Add to cart label",
+          "default": "Add to cart"
+        },
+        {
+          "type": "text",
+          "id": "soldout_label",
+          "label": "Sold out label",
+          "default": "Sold out"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_buy_now",
+          "label": "Show “Buy it now” (goes straight to checkout)",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "buy_now_label",
+          "label": "Buy it now label",
+          "default": "Buy it now"
+        }
+      ]
+    },
+    {
+      "type": "promise",
+      "name": "Promise box",
+      "settings": [
+        {
+          "type": "text",
+          "id": "symbol",
+          "label": "Symbol",
+          "default": "✦"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Fragrance free"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Non-comedogenic · Suitable for daily use"
+        }
+      ]
+    },
+    {
+      "type": "ship_list",
+      "name": "Small claims",
+      "settings": [
+        {
+          "type": "text",
+          "id": "items",
+          "label": "Items (comma separated)",
+          "default": "Free shipping, 3–5 day delivery, Amber glass, gold dropper"
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Key benefits"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open by default",
+          "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "textarea",
+          "id": "rows",
+          "label": "Table rows (one per line: Name | Value)",
+          "info": "Optional. Shown as a two-column table, e.g. actives and percentages."
+        },
+        {
+          "type": "checkbox",
+          "id": "small_text",
+          "label": "Smaller text (good for ingredient lists)",
+          "default": false
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Content from a page (optional)"
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "Custom Liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "liquid",
+          "label": "Liquid"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

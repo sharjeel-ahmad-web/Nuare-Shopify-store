@@ -1,0 +1,71 @@
+{%- if section.settings.show -%}
+<div class="n-announce nurae" role="region" aria-label="{{ 'Store offers' }}" tabindex="0" style="--n-marq: {{ section.settings.speed }}s">
+  <div class="n-track">
+    {%- for pass in (1..2) -%}
+      {%- for block in section.blocks -%}
+        {%- assign announcement_text = block.settings.text | downcase -%}
+        {%- assign is_offer = false -%}
+        {%- if announcement_text contains 'rs.' or announcement_text contains 'save' -%}
+          {%- assign is_offer = true -%}
+        {%- endif -%}
+        {%- capture announcement_icon -%}
+          {%- if is_offer -%}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 2.2 6.3 6.3 2.2-6.3 2.2-2.2 6.3-2.2-6.3L3.5 11l6.3-2.2L12 2.5Z"/><path d="M19 16v4m-2-2h4"/></svg>
+          {%- elsif announcement_text contains 'shipping' -%}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v10h-11zM13.5 9.5h4l4 4v3h-8z"/><circle cx="7" cy="18.5" r="1.7"/><circle cx="18" cy="18.5" r="1.7"/></svg>
+          {%- elsif announcement_text contains 'delivery' -%}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          {%- else -%}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.6 2.6L16.5 9"/></svg>
+          {%- endif -%}
+        {%- endcapture -%}
+        {%- if block.settings.link != blank -%}
+          <a class="n-announce__item{% if is_offer %} n-announce__item--offer{% endif %}" href="{{ block.settings.link }}"{% if pass == 2 %} aria-hidden="true" tabindex="-1"{% endif %} {{ block.shopify_attributes }}>
+            <span class="n-announce__icon" aria-hidden="true">{{ announcement_icon }}</span>
+            <span class="n-announce__message{% if is_offer %} n-announce__message--offer{% endif %}">{{ block.settings.text | escape }}</span>
+          </a>
+        {%- else -%}
+          <span class="n-announce__item{% if is_offer %} n-announce__item--offer{% endif %}"{% if pass == 2 %} aria-hidden="true"{% endif %} {{ block.shopify_attributes }}>
+            <span class="n-announce__icon" aria-hidden="true">{{ announcement_icon }}</span>
+            <span class="n-announce__message{% if is_offer %} n-announce__message--offer{% endif %}">{{ block.settings.text | escape }}</span>
+          </span>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "NURAE announcement",
+  "tag": "div",
+  "class": "n-announce-section",
+  "settings": [
+    { "type": "checkbox", "id": "show", "label": "Show announcement", "default": true },
+    { "type": "range", "id": "speed", "label": "Scroll duration", "min": 10, "max": 80, "step": 2, "unit": "s", "default": 26 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Free shipping" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NURAE announcement",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Free shipping" } },
+        { "type": "item", "settings": { "text": "Delivery in 3–5 days" } },
+        { "type": "item", "settings": { "text": "Fragrance free" } },
+        { "type": "item", "settings": { "text": "E-Clarité at Rs. 1,750 · Save Rs. 450" } }
+      ]
+    }
+  ],
+  "enabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

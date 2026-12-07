@@ -1,0 +1,30 @@
+{%- comment -%} NURAE brand layer: fonts, colour tokens, stylesheet and script. Rendered from layout/theme.liquid {%- endcomment -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=DM+Sans:opsz,wght@9..40,300..600&display=swap">
+{{ 'nurae.css' | asset_url | stylesheet_tag }}
+<style>
+  :root{
+    --n-bg:{{ settings.nurae_bg | default: '#F3ECE2' }};
+    --n-surface:{{ settings.nurae_surface | default: '#FFFCF7' }};
+    --n-stone:{{ settings.nurae_stone | default: '#E8D8C5' }};
+    --n-ink:{{ settings.nurae_ink | default: '#26180F' }};
+    --n-muted:{{ settings.nurae_muted | default: '#5D4A3F' }};
+    --n-line:{{ settings.nurae_line | default: '#CEB79A' }};
+    --n-gold:{{ settings.nurae_gold | default: '#9B4A1A' }};
+    --n-gold-soft:{{ settings.nurae_gold_soft | default: '#C68B51' }};
+    --n-amber:{{ settings.nurae_amber | default: '#3E281B' }};
+    --n-on-amber:{{ settings.nurae_on_amber | default: '#FFF5E8' }};
+    --n-sale:{{ settings.nurae_sale | default: '#C24224' }};
+    --n-max:{{ settings.page_width | default: 1200 }}px;
+    /* hand Dawn the brand fonts too, so collection, cart, search and account pages match */
+    --font-heading-family:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --font-heading-style:normal;
+    --font-heading-weight:400;
+    --font-body-family:"DM Sans","Helvetica Neue","Segoe UI",Arial,sans-serif;
+    --font-body-style:normal;
+    --font-body-weight:400;
+    --font-body-weight-bold:500;
+  }
+</style>
+<script src="{{ 'nurae.js' | asset_url }}" defer="defer"></script>

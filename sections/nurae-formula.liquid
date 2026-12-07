@@ -1,0 +1,104 @@
+{%- liquid
+  assign max_pct = 0.0
+  for block in section.blocks
+    if block.type == 'active'
+      assign pv = block.settings.percent | plus: 0.0
+      if pv > max_pct
+        assign max_pct = pv
+      endif
+    endif
+  endfor
+  if section.settings.scale_max != blank
+    assign sm = section.settings.scale_max | plus: 0.0
+    if sm > 0
+      assign max_pct = sm
+    endif
+  endif
+-%}
+<section class="nurae n-block n-formula" id="{{ section.settings.anchor | default: 'formula' }}">
+  {%- if section.settings.show_watermark -%}
+    {%- if section.settings.watermark != blank -%}
+      {{ section.settings.watermark | image_url: width: 840 | image_tag: class: 'n-watermark', alt: '', loading: 'lazy' }}
+    {%- else -%}
+      <img class="n-watermark" src="{{ 'nurae-logo-light.png' | asset_url }}" alt="" width="480" height="441" loading="lazy">
+    {%- endif -%}
+  {%- endif -%}
+  <div class="n-wrap">
+    <div class="n-sec-head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<div class="n-eyebrow">{{ section.settings.eyebrow }}</div>{%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.text != blank -%}<p class="n-sec-text">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+    <div class="n-actives">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'active' -%}
+          {%- liquid
+            assign pv = block.settings.percent | plus: 0.0
+            assign w = 0
+            if max_pct > 0
+              assign w = pv | divided_by: max_pct | times: 100 | at_most: 100 | round: 2
+            endif
+          -%}
+          <div class="n-active" {{ block.shopify_attributes }}>
+            <div>
+              {%- if block.settings.role != blank -%}<div class="n-role">{{ block.settings.role }}</div>{%- endif -%}
+              <h3>{{ block.settings.name }}{% if block.settings.alt_name != blank %} <span>({{ block.settings.alt_name }})</span>{% endif %}</h3>
+            </div>
+            <div class="n-pct">{{ block.settings.percent }}%</div>
+            <div class="n-bar"><i style="width: {{ w }}%"></i></div>
+            {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.support != blank -%}
+      {%- assign sup = section.settings.support | split: ',' -%}
+      <div class="n-support">
+        {%- if section.settings.support_label != blank -%}<span class="n-eyebrow">{{ section.settings.support_label }}</span>{%- endif -%}
+        <ul>{%- for s in sup -%}<li>{{ s | strip }}</li>{%- endfor -%}</ul>
+      </div>
+    {%- endif -%}
+    {%- if section.settings.note != blank -%}<p class="n-scale-note">{{ section.settings.note }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "NURAE formula",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Active core functionality" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Seven actives. Every percentage stated." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Each active targets a different step: melanin production, its transfer to skin cells, and surface renewal." },
+    { "type": "text", "id": "scale_max", "label": "Bar scale maximum (%)", "info": "Leave empty to scale bars against the highest percentage." },
+    { "type": "text", "id": "support_label", "label": "Supporting ingredients label", "default": "Also in the formula" },
+    { "type": "text", "id": "support", "label": "Supporting ingredients (comma separated)", "default": "Panthenol, Ectoin, Green Tea Extract, Tocopherol, Glycerin" },
+    { "type": "textarea", "id": "note", "label": "Footnote", "default": "Bars are drawn to scale against the highest concentration in the formula (5%). Ingredient percentages represent formulation concentrations, not guaranteed results." },
+    { "type": "checkbox", "id": "show_watermark", "label": "Show logo watermark", "default": true },
+    { "type": "image_picker", "id": "watermark", "label": "Watermark image", "info": "Leave empty to use the bundled light logo." },
+    { "type": "text", "id": "anchor", "label": "Section anchor ID", "default": "formula" }
+  ],
+  "blocks": [
+    { "type": "active", "name": "Active ingredient", "settings": [
+      { "type": "text", "id": "name", "label": "Name", "default": "Vitamin C" },
+      { "type": "text", "id": "alt_name", "label": "Also known as" },
+      { "type": "text", "id": "percent", "label": "Percentage (number only)", "default": "5" },
+      { "type": "text", "id": "role", "label": "Role", "default": "Antioxidant · Brightening" },
+      { "type": "textarea", "id": "text", "label": "Description" }
+    ] }
+  ],
+  "presets": [{
+    "name": "NURAE formula",
+    "blocks": [
+      { "type": "active", "settings": { "name": "Vitamin C", "alt_name": "3-O-Ethyl Ascorbic Acid", "percent": "5", "role": "Antioxidant · Brightening", "text": "A stable Vitamin C derivative that provides antioxidant protection and supports brighter, more even-looking skin while helping reduce the appearance of pigmentation." } },
+      { "type": "active", "settings": { "name": "Tranexamic Acid", "percent": "4", "role": "Pigment pathways", "text": "Targets key pathways involved in pigment formation and helps reduce the appearance of post-inflammatory hyperpigmentation and uneven skin tone." } },
+      { "type": "active", "settings": { "name": "Niacinamide", "percent": "4", "role": "Melanin transfer", "text": "Helps reduce the transfer of melanin to skin cells, supporting a more even skin tone and helping diminish the appearance of pigmentation and post-acne marks." } },
+      { "type": "active", "settings": { "name": "Alpha-Arbutin", "percent": "2", "role": "Tyrosinase inhibitor", "text": "Inhibits tyrosinase activity, helping reduce melanin production and the appearance of dark spots and uneven pigmentation." } },
+      { "type": "active", "settings": { "name": "N-Acetyl Glucosamine", "percent": "2", "role": "Melanin modulation", "text": "Helps modulate melanin production and supports the reduction of hyperpigmentation, complementing the action of other pigment-targeting actives." } },
+      { "type": "active", "settings": { "name": "Gluconolactone", "alt_name": "PHA", "percent": "2", "role": "Gentle exfoliation", "text": "A gentle polyhydroxy acid that provides mild surface exfoliation, helping remove accumulated dead skin cells and improve skin smoothness and texture." } },
+      { "type": "active", "settings": { "name": "4-Butylresorcinol", "percent": "0.3", "role": "Tyrosinase inhibitor", "text": "A potent tyrosinase inhibitor that helps inhibit a key step in melanin synthesis, supporting targeted management of visible hyperpigmentation." } }
+    ]
+  }]
+}
+{% endschema %}

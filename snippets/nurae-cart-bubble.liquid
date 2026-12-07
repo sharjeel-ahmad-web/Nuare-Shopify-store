@@ -1,0 +1,7 @@
+{%- comment -%} NURAE cart icon + count. Used by the NURAE header and by the cart-icon-bubble section Dawn re-renders after cart changes. {%- endcomment -%}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+<span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+{%- if cart.item_count > 0 -%}
+  <span class="n-cart-count" aria-hidden="true">{%- if cart.item_count < 100 -%}{{ cart.item_count }}{%- else -%}99+{%- endif -%}</span>
+  <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+{%- endif -%}

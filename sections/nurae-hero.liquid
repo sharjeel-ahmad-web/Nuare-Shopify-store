@@ -1,0 +1,1385 @@
+
+{%- liquid
+  assign p = section.settings.product
+  assign v = blank
+
+  if p != blank
+    assign v = p.selected_or_first_available_variant
+  endif
+
+  assign hero_saving = 0
+  assign hero_saving_pct = 0
+  if v != blank and v.compare_at_price > v.price
+    assign hero_saving = v.compare_at_price | minus: v.price
+    assign hero_saving_pct = hero_saving | times: 100.0 | divided_by: v.compare_at_price | round
+  endif
+
+  assign hero_anchor = section.settings.anchor | default: 'top'
+-%}
+
+<section
+  class="nurae n-hero n-hero--editorial{% if section.blocks.size > 0 %} n-hero--slideshow{% endif %}"
+  id="{{ hero_anchor | escape }}"
+  data-section-id="{{ section.id }}"
+>
+  <div class="n-hero__shell">
+
+    <!-- LEFT: EDITORIAL CONTENT -->
+    <div class="n-hero__content">
+
+      {% if section.settings.eyebrow != blank %}
+        <div class="n-hero__eyebrow">
+          <span class="n-hero__eyebrow-line"></span>
+          {{ section.settings.eyebrow | escape }}
+        </div>
+      {% endif %}
+
+      <h1 class="n-hero__heading">
+        {{ section.settings.heading }}
+      </h1>
+
+      {% if section.settings.lede != blank %}
+        <div class="n-hero__description">
+          {{ section.settings.lede | escape }}
+        </div>
+      {% endif %}
+
+      {% if p != blank and v != blank %}
+        <div class="n-hero__offer" aria-label="Product price and offer">
+          {% if hero_saving > 0 %}
+            <span class="n-hero__offer-label">{{ section.settings.offer_label | escape }}</span>
+          {% endif %}
+          <div class="n-hero__offer-prices">
+            <strong>{{ v.price | money }}</strong>
+            {% if hero_saving > 0 %}
+              <s>{{ v.compare_at_price | money }}</s>
+              <span class="nurae-sale-label" aria-label="{{ hero_saving_pct }} percent off">{{ hero_saving_pct }}% OFF</span>
+            {% endif %}
+          </div>
+          {% if hero_saving > 0 %}
+            <span class="n-hero__saving">You save {{ hero_saving | money }} ({{ hero_saving_pct }}%)</span>
+          {% endif %}
+          {% if section.settings.offer_note != blank %}
+            <span class="n-hero__offer-note">{{ section.settings.offer_note | escape }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if section.settings.show_ingredients %}
+        <div class="n-hero__ingredients">
+          <span>VITAMIN C</span>
+          <i></i>
+          <span>TRANEXAMIC ACID</span>
+          <i></i>
+          <span>NIACINAMIDE</span>
+        </div>
+      {% endif %}
+
+      <div class="n-hero__actions">
+
+        {% if section.settings.button_label != blank %}
+
+          {% if p != blank and v != blank and v.available %}
+
+            <button
+              class="n-hero__button n-hero__button--primary"
+              type="button"
+              data-n-add="{{ v.id }}"
+            >
+              <span>{{ section.settings.button_label | escape }}</span>
+
+              {% if section.settings.show_price %}
+                <span class="n-hero__button-price">
+                  {{ v.price | money }}
+                </span>
+              {% endif %}
+
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+          {% else %}
+
+            <a
+              class="n-hero__button n-hero__button--primary"
+              href="{% if p != blank %}{{ p.url }}{% else %}{{ section.settings.fallback_link | default: '#shop' }}{% endif %}"
+            >
+              <span>{{ section.settings.button_label | escape }}</span>
+
+              {% if section.settings.show_price and section.settings.fallback_price != blank and p == blank %}
+                <span class="n-hero__button-price">
+                  {{ section.settings.fallback_price | escape }}
+                </span>
+              {% endif %}
+
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+          {% endif %}
+
+        {% endif %}
+
+        {% if section.settings.button2_label != blank %}
+          <a
+            class="n-hero__button n-hero__button--secondary"
+            href="{{ section.settings.button2_link | default: '#formula' }}"
+          >
+            {{ section.settings.button2_label | escape }}
+          </a>
+        {% endif %}
+
+      </div>
+
+      {% if section.settings.guarantee != blank %}
+        <div class="n-hero__trust">
+          {% assign trust_items = section.settings.guarantee | split: ',' %}
+
+          {% for item in trust_items %}
+            <span class="n-hero__trust-item">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8.2L6.4 11L12.5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              {{ item | strip | escape }}
+            </span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if section.settings.bottom_note != blank %}
+        <div class="n-hero__bottom-note">
+          {{ section.settings.bottom_note | escape }}
+        </div>
+      {% endif %}
+
+    </div>
+
+
+    <!-- RIGHT: PRODUCT VIDEO / IMAGE -->
+    <div class="n-hero__visual">
+
+      <div class="n-hero__visual-frame">
+
+        {% if section.blocks.size > 0 %}
+          <div
+            class="n-hero__slider"
+            data-n-hero-slider
+            data-autoplay="{{ section.settings.autoplay }}"
+            data-interval="{{ section.settings.slide_interval | times: 1000 }}"
+            aria-label="Featured skincare images"
+          >
+            <div class="n-hero__slides" data-n-hero-slides>
+              {% for block in section.blocks %}
+                {% assign slide_image = block.settings.image %}
+                {% assign slide_image_url = block.settings.image_url %}
+                {% assign slide_alt = block.settings.alt | default: slide_image.alt | default: 'NURAE skincare' %}
+                {% assign slide_loading = 'lazy' %}
+                {% if forloop.first %}
+                  {% assign slide_loading = 'eager' %}
+                {% endif %}
+                {% if slide_image == blank and slide_image_url == blank and forloop.first and section.settings.image != blank %}
+                  {% assign slide_image = section.settings.image %}
+                  {% assign slide_alt = block.settings.alt | default: slide_image.alt | default: 'NURAE skincare' %}
+                {% endif %}
+                {% if slide_image == blank and slide_image_url == blank %}
+                  {% case forloop.index %}
+                    {% when 1 %}{% assign slide_asset = 'nurae-hero.webp' %}
+                    {% when 2 %}{% assign slide_asset = 'nurae-product-2.webp' %}
+                    {% when 3 %}{% assign slide_asset = 'nurae-product-3.webp' %}
+                    {% when 4 %}{% assign slide_asset = 'nurae-product-4.webp' %}
+                    {% else %}{% assign slide_asset = 'nurae-product-1.webp' %}
+                  {% endcase %}
+                {% endif %}
+                <div
+                  class="n-hero__slide"
+                  data-n-hero-slide
+                  aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label="{{ forloop.index }} of {{ section.blocks.size }}"
+                  {{ block.shopify_attributes }}
+                >
+                  <a
+                    class="n-hero__slide-link"
+                    href="{{ block.settings.link | default: p.url | default: routes.all_products_collection_url | escape }}"
+                    aria-label="Shop {{ p.title | default: 'NURAE skincare' | escape }}"
+                  >
+                    {% if block.settings.mobile_image != blank %}
+                      <picture>
+                        <source media="(max-width: 749px)" srcset="{{ block.settings.mobile_image | image_url: width: 900 }}">
+                        {% if slide_image_url != blank %}
+                          <img class="n-hero__image" src="{{ slide_image_url | escape }}" alt="{{ slide_alt | escape }}" width="1200" height="1350" loading="{{ slide_loading }}">
+                        {% elsif slide_image != blank %}
+                          {{ slide_image | image_url: width: 1800 | image_tag: class: 'n-hero__image', widths: '600, 800, 1000, 1200, 1600, 1800', sizes: '(max-width: 860px) 100vw, 52vw', loading: slide_loading, alt: slide_alt }}
+                        {% else %}
+                          <img class="n-hero__image" src="{{ slide_asset | asset_url }}" alt="{{ slide_alt | escape }}" width="1200" height="1350" loading="{{ slide_loading }}">
+                        {% endif %}
+                      </picture>
+                    {% elsif slide_image_url != blank %}
+                      <img class="n-hero__image" src="{{ slide_image_url | escape }}" alt="{{ slide_alt | escape }}" width="1200" height="1350" loading="{{ slide_loading }}">
+                    {% elsif slide_image != blank %}
+                      {{ slide_image | image_url: width: 1800 | image_tag: class: 'n-hero__image', widths: '600, 800, 1000, 1200, 1600, 1800', sizes: '(max-width: 860px) 100vw, 52vw', loading: slide_loading, alt: slide_alt }}
+                    {% else %}
+                      <img class="n-hero__image" src="{{ slide_asset | asset_url }}" alt="{{ slide_alt | escape }}" width="1200" height="1350" loading="{{ slide_loading }}">
+                    {% endif %}
+                    {% if block.settings.caption != blank %}
+                      <span class="n-hero__slide-caption">{{ block.settings.caption | escape }}</span>
+                    {% endif %}
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+            {% if section.blocks.size > 1 %}
+              <button class="n-hero__slide-arrow n-hero__slide-prev" type="button" data-n-hero-prev aria-label="Previous image">‹</button>
+              <button class="n-hero__slide-arrow n-hero__slide-next" type="button" data-n-hero-next aria-label="Next image">›</button>
+              <div class="n-hero__slide-dots" role="group" aria-label="Choose a hero image">
+                {% for block in section.blocks %}
+                  <button type="button" data-n-hero-dot aria-label="Show image {{ forloop.index }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+        {% elsif section.settings.video_url != blank %}
+
+          <video
+            class="n-hero__video"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="metadata"
+            {% if section.settings.image != blank %}
+              poster="{{ section.settings.image | image_url: width: 1400 }}"
+            {% endif %}
+            aria-label="NURAE E-CLARITÉ serum product presentation"
+          >
+            <source
+              src="{{ section.settings.video_url | escape }}"
+              type="video/mp4"
+            >
+          </video>
+
+        {% elsif section.settings.image != blank %}
+
+          {{
+            section.settings.image
+            | image_url: width: 1800
+            | image_tag:
+              class: 'n-hero__image',
+              widths: '600, 800, 1000, 1200, 1600, 1800',
+              sizes: '(max-width: 860px) 100vw, 52vw',
+              loading: 'eager',
+              fetchpriority: 'high'
+          }}
+
+        {% else %}
+
+          <div class="n-hero__placeholder">
+            <span>NURAE</span>
+            <small>YOUR PRODUCT IMAGE / VIDEO</small>
+          </div>
+
+        {% endif %}
+
+        {% if section.settings.show_visual_label %}
+          <div class="n-hero__visual-label">
+            <span class="n-hero__visual-label-dot"></span>
+            {{ section.settings.visual_label | escape }}
+          </div>
+        {% endif %}
+
+        {% unless section.blocks.size > 0 %}
+          <div class="n-hero__visual-caption">
+            <span>{{ section.settings.visual_caption | escape }}</span>
+            <span>30 ML / 1.01 FL OZ</span>
+          </div>
+        {% endunless %}
+
+      </div>
+
+      <div class="n-hero__visual-decoration" aria-hidden="true"></div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<style>
+  /* =========================================
+     NURAE EDITORIAL HERO
+     All styles scoped to this section
+  ========================================= */
+
+  #shopify-section-{{ section.id }} {
+    --n-cream: #FFF8ED;
+    --n-beige: #E8D8C5;
+    --n-gold: #9B4A1A;
+    --n-orange: #C24224;
+    --n-ink: #26180F;
+    --n-muted: #5D4A3F;
+
+    background: var(--n-cream);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--n-cream);
+    color: var(--n-ink);
+    padding: clamp(34px, 5vw, 76px) 0;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__shell {
+    position: relative;
+    width: min(1440px, calc(100% - 100px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
+    align-items: center;
+    gap: clamp(34px, 6vw, 94px);
+  }
+
+  /* LEFT CONTENT */
+
+  #shopify-section-{{ section.id }} .n-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 570px;
+    padding: 25px 0;
+    animation: nHeroContentIn-{{ section.id }} .9s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 25px;
+    color: #9B4A1A;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__eyebrow-line {
+    width: 27px;
+    height: 1px;
+    background: var(--n-orange);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__heading {
+    max-width: 620px;
+    margin: 0;
+    color: var(--n-ink);
+    font-family: inherit;
+    font-size: clamp(43px, 5.2vw, 76px);
+    font-weight: 500;
+    letter-spacing: -.065em;
+    line-height: .99;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__heading em {
+    color: var(--n-orange);
+    font-family: Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -.075em;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__description {
+    max-width: 445px;
+    margin-top: 25px;
+    color: var(--n-muted);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.85;
+    letter-spacing: .005em;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__ingredients {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    color: #5D4A3F;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .09em;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__ingredients i {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--n-gold);
+  }
+
+  /* BUTTONS */
+
+  #shopify-section-{{ section.id }} .n-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 33px;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__button {
+    min-height: 54px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background .3s ease,
+      color .3s ease,
+      border-color .3s ease,
+      transform .3s ease;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__button--primary {
+    background: var(--n-ink);
+    color: #fffaf3;
+    border-color: var(--n-ink);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__button--primary:hover {
+    background: var(--n-orange);
+    border-color: var(--n-orange);
+    transform: translateY(-2px);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__button-price {
+    padding-left: 13px;
+    border-left: 1px solid rgba(255,255,255,.3);
+    font-weight: 500;
+    letter-spacing: .02em;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__button svg {
+    width: 17px;
+    height: 17px;
+    transition: transform .3s ease;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__button:hover svg {
+    transform: translateX(4px);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__button--secondary {
+    background: transparent;
+    color: var(--n-ink);
+    border-color: rgba(41,39,37,.25);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__button--secondary:hover {
+    border-color: var(--n-orange);
+    color: var(--n-orange);
+  }
+
+  /* TRUST POINTS */
+
+  #shopify-section-{{ section.id }} .n-hero__trust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 19px;
+    margin-top: 26px;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #776E64;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__trust-item svg {
+    width: 14px;
+    height: 14px;
+    color: var(--n-orange);
+    flex-shrink: 0;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__bottom-note {
+    margin-top: 25px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(41,39,37,.12);
+    color: #8A8075;
+    font-size: 10px;
+    letter-spacing: .04em;
+  }
+
+  /* RIGHT VISUAL */
+
+  #shopify-section-{{ section.id }} .n-hero__visual {
+    position: relative;
+    min-width: 0;
+    animation: nHeroVisualIn-{{ section.id }} 1.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__visual-frame {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 1 / 1.08;
+    overflow: hidden;
+    background: #EADFD0;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__video,
+  #shopify-section-{{ section.id }} .n-hero__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border: 0;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slider,
+  #shopify-section-{{ section.id }} .n-hero__slides,
+  #shopify-section-{{ section.id }} .n-hero__slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slides {
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slide {
+    opacity: 1;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform .45s ease, visibility 0s linear .45s;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slide[aria-hidden="false"] {
+    visibility: visible;
+    transform: translateX(0);
+    transition: transform .45s ease, visibility 0s;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slide picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slide-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slide-link:focus-visible {
+    outline: 3px solid var(--n-orange);
+    outline-offset: -4px;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slide-caption {
+    position: absolute;
+    left: 18px;
+    bottom: 56px;
+    max-width: calc(100% - 36px);
+    padding: 8px 12px;
+    background: rgba(255,248,237,.9);
+    color: var(--n-ink);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slide-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    padding: 0 0 3px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 50%;
+    background: rgba(255,248,237,.9);
+    color: var(--n-ink);
+    font: 32px/1 Georgia,serif;
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slide-prev { left: 14px; }
+  #shopify-section-{{ section.id }} .n-hero__slide-next { right: 14px; }
+
+  #shopify-section-{{ section.id }} .n-hero__slide-dots {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 18px;
+    display: flex;
+    gap: 8px;
+    transform: translateX(-50%);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slide-dots button {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: rgba(41,39,37,.35);
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slide-dots button[aria-current="true"] {
+    background: #fff;
+    box-shadow: 0 0 0 2px rgba(41,39,37,.25);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__slide-arrow:focus-visible,
+  #shopify-section-{{ section.id }} .n-hero__slide-dots button:focus-visible {
+    outline: 2px solid var(--n-orange);
+    outline-offset: 3px;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #8A745A;
+    background: linear-gradient(135deg, #F4E9DA, #E5D3BE);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__placeholder span {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    letter-spacing: .15em;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__placeholder small {
+    font-size: 9px;
+    letter-spacing: .15em;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__visual-label {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 14px;
+    background: rgba(255,248,237,.9);
+    color: var(--n-ink);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__visual-label-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--n-orange);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__visual-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 35px 19px 16px;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    background: linear-gradient(transparent, rgba(32,25,20,.45));
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__visual-decoration {
+    position: absolute;
+    z-index: 0;
+    top: 24px;
+    right: -22px;
+    bottom: -22px;
+    left: 24px;
+    border: 1px solid rgba(198,155,82,.48);
+    pointer-events: none;
+  }
+
+  /* ANIMATIONS */
+
+  @keyframes nHeroContentIn-{{ section.id }} {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes nHeroVisualIn-{{ section.id }} {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* TABLET */
+
+  @media screen and (max-width: 1024px) {
+    #shopify-section-{{ section.id }} .n-hero__shell {
+      width: calc(100% - 56px);
+      gap: 35px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__heading {
+      font-size: clamp(42px, 5.5vw, 61px);
+    }
+  }
+
+  /* MOBILE */
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .n-hero {
+      padding: 22px 0 35px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__shell {
+      width: calc(100% - 36px);
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__content {
+      order: 1;
+      max-width: 100%;
+      padding: 8px 0 0;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__visual {
+      order: 2;
+      width: calc(100% - 9px);
+      margin-right: 9px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__eyebrow {
+      margin-bottom: 17px;
+      font-size: 9px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__heading {
+      max-width: 540px;
+      font-size: clamp(42px, 11vw, 58px);
+      line-height: 1.01;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__description {
+      margin-top: 17px;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__ingredients {
+      margin-top: 17px;
+      gap: 7px;
+      font-size: 8px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__actions {
+      gap: 9px;
+      margin-top: 23px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__button {
+      min-height: 49px;
+      padding: 0 15px;
+      font-size: 9px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__trust {
+      gap: 10px 14px;
+      margin-top: 18px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__trust-item {
+      font-size: 9px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__bottom-note {
+      margin-top: 18px;
+      padding-top: 13px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__visual-frame {
+      aspect-ratio: 1 / 1.08;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__visual-decoration {
+      top: 12px;
+      right: -9px;
+      bottom: -9px;
+      left: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__visual-label {
+      top: 12px;
+      left: 12px;
+      padding: 9px 11px;
+      font-size: 8px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__visual-caption {
+      padding: 28px 12px 12px;
+      font-size: 8px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__slide-arrow {
+      width: 36px;
+      height: 36px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__slide-prev { left: 9px; }
+    #shopify-section-{{ section.id }} .n-hero__slide-next { right: 9px; }
+    #shopify-section-{{ section.id }} .n-hero__slide-caption {
+      left: 12px;
+      bottom: 46px;
+      font-size: 8px;
+    }
+  }
+
+  /* SMALL MOBILE */
+
+  @media screen and (max-width: 380px) {
+    #shopify-section-{{ section.id }} .n-hero__shell {
+      width: calc(100% - 28px);
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__heading {
+      font-size: 39px;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__button {
+      padding: 0 11px;
+      gap: 9px;
+    }
+  }
+
+  /* REDUCED MOTION ACCESSIBILITY */
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .n-hero__content,
+    #shopify-section-{{ section.id }} .n-hero__visual {
+      animation: none !important;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__button {
+      transition: none !important;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero__slide {
+      transition: none !important;
+    }
+  }
+
+  /* Full-width promotional slideshow */
+  #shopify-section-{{ section.id }} .n-hero--slideshow {
+    min-height: 0;
+    display: block;
+    padding: 0;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__shell {
+    position: relative;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__visual,
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__visual-frame {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    margin: 0;
+    animation: none;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__visual {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(420px, 48vw, 620px);
+    min-height: 0;
+    max-height: none;
+    order: 0;
+    z-index: 1;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__visual-frame {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    aspect-ratio: auto;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__visual-frame::after {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__content {
+    position: static;
+    z-index: 1;
+    width: min(900px, calc(100% - 40px));
+    min-height: 0;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 0 48px;
+    display: flex;
+    flex-direction:column;
+    align-items:center;
+    color: var(--n-ink);
+    text-align: center;
+    order: 1;
+    animation: none;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__eyebrow,
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__description,
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__trust-item,
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__bottom-note {
+    color: var(--n-muted);
+    justify-content: center;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__heading {
+    max-width: 760px;
+    color: var(--n-ink);
+    font-family: var(--n-f-body);
+    font-size: clamp(38px, 4.5vw, 64px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.04em;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__heading em {
+    color: var(--n-gold);
+    font-family: var(--n-f-body);
+    font-weight: 700;
+    letter-spacing: inherit;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__description {
+    max-width: 620px;
+    margin-inline: auto;
+    font-size: 14px;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__trust-item svg {
+    color: var(--n-orange);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__actions {
+    justify-content: center;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__bottom-note {
+    border-color: rgba(41,39,37,.16);
+    width: min(600px, 100%);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__button--secondary {
+    color: var(--n-ink);
+    border-color: rgba(41,39,37,.3);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__button--secondary:hover {
+    background: var(--n-ink);
+    color: var(--n-cream);
+    border-color: var(--n-ink);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__slide-caption {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__visual-label,
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__visual-caption,
+  #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__visual-decoration {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__offer {
+    display: grid;
+    justify-items: start;
+    gap: 7px;
+    margin-top: 20px;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__offer-label {
+    color: #8d5a28;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__offer-prices {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__offer-prices strong {
+    color: var(--n-ink);
+    font: 500 34px/1.1 var(--n-f-display);
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__offer-prices s {
+    color: var(--n-muted);
+    font-size: 17px;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__saving {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 7px 12px;
+    background: #f0e2d0;
+    color: #70451f;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  #shopify-section-{{ section.id }} .n-hero__offer-note {
+    color: var(--n-muted);
+    font-size: 12px;
+  }
+
+  @media screen and (max-width: 1024px) {
+    #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__content {
+      width: calc(100% - 40px);
+      margin-inline:auto;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__shell {
+      width: 100%;
+      min-height: 0;
+      gap: 0;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .n-hero--slideshow {
+      padding: 0;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__shell {
+      width: 100%;
+      min-height: 0;
+      display:flex;
+      gap: 0;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__content {
+      width: calc(100% - 36px);
+      max-width: 520px;
+      min-height:0;
+      margin:0 auto;
+      padding:28px 0 38px;
+      order: 1;
+      text-align: center;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__heading {
+      max-width: 520px;
+      font-size: clamp(38px, 10.5vw, 52px);
+    }
+
+    #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__eyebrow,
+    #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__description,
+    #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__trust,
+    #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__actions,
+    #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__offer {
+      margin-left: auto;
+      margin-right: auto;
+      justify-content: center;
+    }
+
+    #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__visual {
+      position:relative;
+      inset:auto;
+      width: 100%;
+      height: clamp(300px, 100vw, 430px);
+      min-height:0;
+      order: 0;
+    }
+  }
+
+  @media screen and (max-width: 380px) {
+    #shopify-section-{{ section.id }} .n-hero--slideshow .n-hero__content {
+      width: calc(100% - 28px);
+    }
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "NURAE editorial hero",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "NURAE BY NIMRA · TARGETED SKINCARE"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Use italic formatting for the orange editorial accent.",
+      "default": "A more even-looking tone, <em>drop</em> by drop."
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Description",
+      "default": "Meet E-CLARITÉ, a multi-active serum formulated to target the appearance of dark spots, post-acne marks and uneven-looking skin tone."
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Hero video URL",
+      "default": "https://cdn.shopify.com/videos/c/o/v/5b1ca4679a9b42118444875cafd88504.mp4",
+      "info": "Shopify-hosted MP4 URL. Video plays muted and loops automatically."
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Automatically change slides",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "slide_interval",
+      "label": "Time per slide",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "offer_label",
+      "label": "Offer label",
+      "default": "Special offer"
+    },
+    {
+      "type": "text",
+      "id": "offer_note",
+      "label": "Offer details",
+      "default": "Cash on delivery · Free shipping · Delivery in 3–5 days"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Fallback image / Video poster"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_ingredients",
+      "label": "Show ingredient highlights",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_visual_label",
+      "label": "Show visual badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "visual_label",
+      "label": "Visual badge text",
+      "default": "THE E-CLARITÉ RITUAL"
+    },
+    {
+      "type": "text",
+      "id": "visual_caption",
+      "label": "Visual bottom caption",
+      "default": "TARGETED PIGMENTATION CARE"
+    },
+    {
+      "type": "header",
+      "content": "Main button"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product for Add to Cart"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Main button label",
+      "default": "Shop E-Clarité"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show price in main button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "fallback_price",
+      "label": "Fallback price",
+      "default": "Rs. 1,999"
+    },
+    {
+      "type": "url",
+      "id": "fallback_link",
+      "label": "Fallback button link"
+    },
+    {
+      "type": "header",
+      "content": "Secondary button"
+    },
+    {
+      "type": "text",
+      "id": "button2_label",
+      "label": "Second button label",
+      "default": "Explore the formula"
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "Second button link"
+    },
+    {
+      "type": "header",
+      "content": "Trust information"
+    },
+    {
+      "type": "text",
+      "id": "guarantee",
+      "label": "Trust points (comma separated)",
+      "default": "30 ml serum, Multi-active formula, Targeted care"
+    },
+    {
+      "type": "text",
+      "id": "bottom_note",
+      "label": "Small bottom note",
+      "default": "Thoughtful skincare. Ingredient-led care."
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section anchor ID",
+      "default": "top"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Image slide",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop image"
+        },
+        {
+          "type": "url",
+          "id": "image_url",
+          "label": "External desktop image URL (optional)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Slide link (defaults to the featured product)"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image description"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Image caption"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NURAE editorial hero",
+      "blocks": [
+        { "type": "slide", "settings": { "caption": "Targeted pigmentation care" } },
+        { "type": "slide", "settings": { "caption": "Ingredient-led skincare" } },
+        { "type": "slide", "settings": { "caption": "Your daily skincare ritual" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

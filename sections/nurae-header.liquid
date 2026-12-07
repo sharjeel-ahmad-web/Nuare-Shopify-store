@@ -1,0 +1,91 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign logo_alt = section.settings.logo.alt | default: shop.name
+-%}
+<div class="nurae n-header-wrap" style="--n-logo-h: {{ section.settings.logo_height }}px; --n-logo-h-mb: {{ section.settings.logo_height_mobile }}px;">
+  <header class="n-header">
+    <div class="n-wrap">
+      <div class="n-left">
+        <button class="n-icon-btn n-menu-btn" type="button" data-n-menu-btn aria-controls="NuraeNav-{{ section.id }}" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+        <nav class="n-nav" id="NuraeNav-{{ section.id }}" aria-label="Main">
+          {%- if menu != blank and menu.links.size > 0 -%}
+            {%- for link in menu.links -%}
+              {%- if link.links.size > 0 -%}
+                <div class="n-nav-item">
+                  <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+                  <div class="n-mega" aria-label="{{ link.title }} submenu">
+                    {%- for childlink in link.links -%}
+                      <a href="{{ childlink.url }}"{% if childlink.current %} aria-current="page"{% endif %}>{{ childlink.title }}</a>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- else -%}
+                <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            <a href="{{ routes.root_url }}#shop">Shop</a>
+            <a href="{{ routes.root_url }}#formula">Formula</a>
+            <a href="{{ routes.root_url }}#before-after">Results</a>
+            <a href="{{ routes.root_url }}#faq">FAQ</a>
+            <a href="{{ routes.root_url }}#about">About</a>
+          {%- endif -%}
+        </nav>
+      </div>
+
+      <a class="n-logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home">
+        {%- if section.settings.logo != blank -%}
+          {{ section.settings.logo | image_url: width: 480 | image_tag: alt: logo_alt, widths: '160, 240, 320, 480', sizes: '160px', loading: 'eager' }}
+        {%- elsif section.settings.use_bundled_logo -%}
+          <img src="{{ 'nurae-logo.png' | asset_url }}" alt="{{ shop.name }}" width="480" height="441" loading="eager">
+        {%- else -%}
+          <span class="n-logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+
+      <div class="n-hdr-actions">
+        {%- if section.settings.shop_label != blank -%}
+          <a class="n-hdr-shop" href="{{ section.settings.shop_link | default: '/#shop' }}">{{ section.settings.shop_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.show_search -%}
+          <a class="n-icon-btn" href="{{ routes.search_url }}" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+          <a class="n-icon-btn" href="{{ routes.account_url }}" aria-label="Account">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg>
+          </a>
+        {%- endif -%}
+        <a class="n-icon-btn n-cart-link" id="cart-icon-bubble" href="{{ routes.cart_url }}" aria-label="Open cart">
+          {%- render 'nurae-cart-bubble' -%}
+        </a>
+      </div>
+    </div>
+  </header>
+</div>
+
+{% schema %}
+{
+  "name": "NURAE header",
+  "tag": "div",
+  "class": "n-sticky-header",
+  "settings": [
+    { "type": "header", "content": "Logo" },
+    { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to use the bundled NURAE logo." },
+    { "type": "checkbox", "id": "use_bundled_logo", "label": "Use bundled NURAE logo when no image is chosen", "default": true },
+    { "type": "range", "id": "logo_height", "label": "Logo height (desktop)", "min": 30, "max": 120, "step": 2, "unit": "px", "default": 76 },
+    { "type": "range", "id": "logo_height_mobile", "label": "Logo height (mobile)", "min": 24, "max": 90, "step": 2, "unit": "px", "default": 52 },
+    { "type": "header", "content": "Navigation" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Leave empty to show Shop · Formula · Results · FAQ · About, linked to the homepage sections." },
+    { "type": "text", "id": "shop_label", "label": "Right-side link text", "default": "Shop serum" },
+    { "type": "url", "id": "shop_link", "label": "Right-side link", "info": "Defaults to the product section on the homepage." },
+    { "type": "checkbox", "id": "show_search", "label": "Show search icon", "default": false },
+    { "type": "checkbox", "id": "show_account", "label": "Show account icon", "default": false }
+  ],
+  "presets": [{ "name": "NURAE header" }],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

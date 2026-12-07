@@ -1,0 +1,135 @@
+{% assign fallback_offer_product = all_products['e-clarite-advanced-pigmentation-brightening-serum'] %}
+{% assign offer_product = section.settings.product | default: fallback_offer_product %}
+{% assign offer_variant = offer_product.selected_or_first_available_variant %}
+{% assign offer_discount = 0 %}
+{% assign offer_discount_percent = 0 %}
+{% if offer_variant.compare_at_price > offer_variant.price %}
+  {% assign offer_discount = offer_variant.compare_at_price | minus: offer_variant.price %}
+  {% assign offer_discount_percent = offer_discount | times: 100.0 | divided_by: offer_variant.compare_at_price | round %}
+{% endif %}
+
+{% if section.settings.enabled and offer_product != blank and offer_variant != blank %}
+  <dialog
+    class="nurae-offer-popup"
+    data-nurae-offer-popup
+    data-delay="{{ section.settings.delay | times: 1000 }}"
+    aria-labelledby="NuraeOfferHeading-{{ section.id }}"
+    aria-describedby="NuraeOfferDescription-{{ section.id }}"
+  >
+    <div class="nurae-offer-popup__panel">
+      <button class="nurae-offer-popup__close" type="button" data-offer-close aria-label="Close offer">
+        <span aria-hidden="true">×</span>
+      </button>
+      <div class="nurae-offer-popup__layout">
+        {% if offer_product.featured_image != blank %}
+          <div class="nurae-offer-popup__image">
+            {{
+              offer_product.featured_image
+              | image_url: width: 600
+              | image_tag: loading: 'lazy', widths: '320, 420, 600', sizes: '(max-width: 600px) 100vw, 40vw', alt: offer_product.featured_image.alt | default: offer_product.title
+            }}
+          </div>
+        {% endif %}
+        <div class="nurae-offer-popup__content">
+          <p class="n-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          <h2 id="NuraeOfferHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+          <p class="nurae-offer-popup__copy" id="NuraeOfferDescription-{{ section.id }}">
+            {{ section.settings.message | replace: '[product]', offer_product.title | escape }}
+          </p>
+          <div class="nurae-offer-popup__price">
+            <strong>{{ offer_variant.price | money }}</strong>
+            {% if offer_discount > 0 %}
+              <s>{{ offer_variant.compare_at_price | money }}</s>
+              <span class="nurae-sale-label" aria-label="{{ offer_discount_percent }} percent off">{{ offer_discount_percent }}% OFF</span>
+              <span class="nurae-offer-popup__saving">You save {{ offer_discount | money }}</span>
+            {% endif %}
+          </div>
+          <p class="nurae-offer-popup__shipping">{{ section.settings.shipping_note | escape }}</p>
+          <a class="nurae-offer-popup__cta" href="{{ offer_product.url }}">
+            {{ section.settings.button_label | escape }}
+            <span aria-hidden="true">→</span>
+          </a>
+          <button class="nurae-offer-popup__later" type="button" data-offer-close>
+            {{ section.settings.dismiss_label | escape }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+{% endif %}
+
+{% schema %}
+{
+  "name": "NURAE offer popup",
+  "tag": "div",
+  "class": "nurae-offer-popup-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show offer popup",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Offer product",
+      "info": "Leave blank to use E-Clarité."
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "label": "Wait before showing",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "unit": "s",
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "A NURAE OFFER"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A little more clarity, for less."
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Offer message",
+      "default": "Discover [product] and enjoy free shipping on every order."
+    },
+    {
+      "type": "text",
+      "id": "shipping_note",
+      "label": "Delivery note",
+      "default": "Free shipping · Delivery in 3–5 days"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop E-Clarité"
+    },
+    {
+      "type": "text",
+      "id": "dismiss_label",
+      "label": "Dismiss label",
+      "default": "Maybe later"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NURAE offer popup"
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

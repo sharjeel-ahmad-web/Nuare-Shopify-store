@@ -1,0 +1,133 @@
+.nurae-social-float {
+  position: fixed;
+  z-index: 60;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nurae-whatsapp-float,
+.nurae-instagram-float {
+  position: relative;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(32, 54, 39, .24);
+  text-decoration: none;
+  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.nurae-whatsapp-float {
+  background: #1FAF5B;
+  animation: nurae-whatsapp-pulse 2.8s ease-out 1s infinite;
+}
+
+.nurae-instagram-float {
+  background: linear-gradient(135deg, #7352C7, #D62976 55%, #F6A44B);
+  animation: nurae-instagram-pulse 3s ease-out 1.4s infinite;
+}
+
+.nurae-whatsapp-float:hover {
+  background: #168F49;
+}
+
+.nurae-whatsapp-float:hover,
+.nurae-instagram-float:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(32, 54, 39, .3);
+}
+
+.nurae-instagram-float:hover {
+  background: linear-gradient(135deg, #6040B8, #C51E68 55%, #E89138);
+}
+
+.nurae-whatsapp-float:focus-visible,
+.nurae-instagram-float:focus-visible {
+  outline: 3px solid var(--n-gold, #9B4A1A);
+  outline-offset: 4px;
+}
+
+.nurae-whatsapp-float svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+
+.nurae-instagram-float svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+.nurae-whatsapp-float__label,
+.nurae-instagram-float__label {
+  position: absolute;
+  width: max-content;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: #292725;
+  color: #fff;
+  font: 600 12px/1.2 var(--n-f-body, Arial, sans-serif);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.nurae-whatsapp-float__label {
+  right: calc(100% + 10px);
+  transform: translateX(5px);
+}
+
+.nurae-instagram-float__label {
+  right: 0;
+  bottom: calc(100% + 10px);
+  transform: translateY(5px);
+}
+
+.nurae-whatsapp-float:hover .nurae-whatsapp-float__label,
+.nurae-whatsapp-float:focus-visible .nurae-whatsapp-float__label,
+.nurae-instagram-float:hover .nurae-instagram-float__label,
+.nurae-instagram-float:focus-visible .nurae-instagram-float__label {
+  opacity: 1;
+  transform: translate(0);
+}
+
+@media (max-width: 600px) {
+  .nurae-social-float {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+
+  .nurae-whatsapp-float,
+  .nurae-instagram-float {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@keyframes nurae-whatsapp-pulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(32, 54, 39, .24), 0 0 0 0 rgba(31, 175, 91, .35); }
+  55% { box-shadow: 0 8px 24px rgba(32, 54, 39, .24), 0 0 0 12px rgba(31, 175, 91, 0); }
+}
+
+@keyframes nurae-instagram-pulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(32, 54, 39, .24), 0 0 0 0 rgba(214, 41, 118, .35); }
+  55% { box-shadow: 0 8px 24px rgba(32, 54, 39, .24), 0 0 0 12px rgba(214, 41, 118, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nurae-whatsapp-float,
+  .nurae-instagram-float,
+  .nurae-whatsapp-float__label,
+  .nurae-instagram-float__label {
+    animation: none !important;
+    transition: none !important;
+  }
+}

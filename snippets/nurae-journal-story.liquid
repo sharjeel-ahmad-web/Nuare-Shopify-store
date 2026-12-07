@@ -1,0 +1,30 @@
+<div class="nurae-journal-story" data-journal-story="{{ story_slug | handleize | escape }}" hidden>
+  {% if hero_src != blank %}
+    <div class="nurae-journal-story__hero">
+      <img src="{{ hero_src }}" alt="{{ hero_alt | escape }}" fetchpriority="high" width="2200" height="1100">
+    </div>
+  {% endif %}
+
+  <article class="nurae-journal-story__article">
+    <header class="nurae-journal-story__header">
+      {% if category != blank %}
+        <p class="n-eyebrow">{{ category | escape }}</p>
+      {% endif %}
+      <h1>{{ title | escape }}</h1>
+      {% if excerpt != blank %}
+        <p class="nurae-journal-story__excerpt">{{ excerpt | escape }}</p>
+      {% endif %}
+      {% if reading_time != blank %}
+        <p class="nurae-journal-story__meta">{{ reading_time | escape }}</p>
+      {% endif %}
+    </header>
+
+    <div class="nurae-journal-story__body rte">
+      {{ content_html }}
+    </div>
+
+    <a class="nurae-journal-story__back" href="{{ back_url }}">
+      <span aria-hidden="true">←</span> Back to BLOG POSTS
+    </a>
+  </article>
+</div>

@@ -1,0 +1,45 @@
+{%- assign routine_variant = product.selected_or_first_available_variant -%}
+{%- if product != blank and product.available and routine_variant != blank and routine_variant.available -%}
+  <article class="n-routine-builder__product n-routine-builder__product--step-{{ step_number }}">
+    <p class="n-routine-builder__step">STEP {{ step_number }} <span>{{ step_label | escape }}</span></p>
+    <a class="n-routine-builder__product-image" href="{{ product.url }}">
+      {% if product.featured_image != blank %}
+        {{ product.featured_image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240,360,540,720', sizes: '(max-width: 600px) 58vw, (max-width: 900px) 42vw, 18vw', alt: product.featured_image.alt | default: product.title }}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'n-routine-builder__placeholder' }}
+      {% endif %}
+    </a>
+    <a class="n-routine-builder__product-title" href="{{ product.url }}">{{ product.title | escape }}</a>
+    {% if step_label == 'TARGET' and ingredients != blank %}
+      <p class="n-routine-builder__ingredients">{{ ingredients | escape }}</p>
+    {% endif %}
+    <p class="n-routine-builder__step-description">{{ step_description | escape }}</p>
+    <div class="n-routine-builder__price">
+      {% if routine_variant.compare_at_price > routine_variant.price %}
+        <s>{{ routine_variant.compare_at_price | money }}</s>
+        {% assign routine_saving_percent = routine_variant.compare_at_price | minus: routine_variant.price | times: 100.0 | divided_by: routine_variant.compare_at_price | round %}
+        <span class="nurae-sale-label" aria-label="{{ routine_saving_percent }} percent off">{{ routine_saving_percent }}% OFF</span>
+      {% endif %}
+      <span>{{ routine_variant.price | money }}</span>
+    </div>
+    <button class="n-routine-builder__add" type="button" data-n-add="{{ routine_variant.id }}">Add to cart</button>
+  </article>
+{%- else -%}
+  <article class="n-routine-builder__product n-routine-builder__product--step-{{ step_number }} n-routine-builder__product--demo">
+    <p class="n-routine-builder__step">STEP {{ step_number }} <span>{{ step_label | escape }}</span></p>
+    <div class="n-routine-builder__product-image">
+      <img
+        src="{{ demo_image | asset_url }}"
+        width="600"
+        height="750"
+        loading="lazy"
+        alt="Illustration for demo {{ demo_title | escape }}"
+      >
+      <span class="n-routine-builder__demo-badge">DEMO</span>
+    </div>
+    <p class="n-routine-builder__product-title">{{ demo_title | escape }}</p>
+    <p class="n-routine-builder__step-description">{{ step_description | escape }}</p>
+    <div class="n-routine-builder__price"><span>Demo only · not for sale</span></div>
+    <button class="n-routine-builder__add" type="button" disabled>Demo only</button>
+  </article>
+{%- endif -%}
